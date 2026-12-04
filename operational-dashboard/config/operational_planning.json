@@ -1,0 +1,35 @@
+{
+  "distance_bands_m": [250, 500, 1000, 2000],
+  "cluster_distance_m": 750,
+  "settlement_catchment_m": 1000,
+  "probability_fusion": {"max_reference_hours": 48, "independent_support": 1.0, "wet_probability": 0.85},
+  "depth": {"rim_support_m": 250, "window_m": 500, "min_rim_cells": 8, "rim_percentile": 25, "terrain_outlier_sigma": 6, "terrain_min_residual_m": 2},
+  "severity": {
+    "weights": {"population": 0.32, "depth": 0.20, "area": 0.13, "vulnerability": 0.10, "access": 0.15, "isolation": 0.10},
+    "anchors": {"population": 600, "depth": 1.5, "area": 3.0},
+    "thresholds": {"critical": 0.72, "high": 0.52, "moderate": 0.28}
+  },
+  "scenarios": {
+    "low": {"distance_m": 250, "support_share": 0.25},
+    "moderate": {"distance_m": 500, "support_share": 0.50},
+    "high": {"distance_m": 2000, "support_share": 1.0}
+  },
+  "household_size": 5,
+  "commodities": {
+    "drinking_water_l": {"name": "Drinking water", "unit": "L", "per_person_day": 3, "kg_per_unit": 1},
+    "household_water_l": {"name": "Other household water", "unit": "L", "per_person_day": 12, "kg_per_unit": 1},
+    "food_rations": {"name": "Food rations", "unit": "person-days", "per_person_day": 1, "kg_per_unit": 0.6},
+    "household_kits": {"name": "Household kits", "unit": "kits", "per_household": 1, "kg_per_unit": 3},
+    "medical_kits": {"name": "Medical kits", "unit": "kits", "people_per_kit": 100, "kg_per_unit": 2},
+    "shelter_kits": {"name": "Shelter kits", "unit": "kits", "per_household": 1, "kg_per_unit": 8}
+  },
+  "routing": {
+    "max_candidate_clusters": 20, "vehicles_per_depot": 3, "vehicle_capacity_kg": 3500, "shift_hours": 8, "solver_seconds": 4,
+    "min_depot_separation_m": 8000, "max_access_gap_m": 1000,
+    "stock_per_depot": {"drinking_water_l": 6000, "household_water_l": 18000, "food_rations": 5000, "household_kits": 1200, "medical_kits": 100, "shelter_kits": 600}
+  },
+  "sources": {
+    "water_and_food": "https://emergency.unhcr.org/sites/default/files/2024-01/Sphere-Handbook-2018-EN.pdf",
+    "dem": "https://dataspace.copernicus.eu/sites/default/files/media/files/2024-06/geo1988-copernicusdem-spe-002_producthandbook_i5.0.pdf"
+  }
+}

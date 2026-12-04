@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "django",
+  "functions": {
+    "precision_relief/asgi.py": {
+      "includeFiles": "{config,data,outputs,templates}/**"
+    }
+  },
+  "redirects": [
+    { "source": "/", "destination": "/command/", "permanent": false }
+  ]
+}

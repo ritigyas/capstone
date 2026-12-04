@@ -1,0 +1,35 @@
+{
+  "notice": "Simulated capstone demonstration. Every flood, resident, depot, vehicle and route is illustrative.",
+  "scenarios": {
+    "ASR2025": {
+      "zone_count": 5,
+      "zone_radius_m": 620,
+      "zone_spacing_m": 1700,
+      "persons_per_km2": 460,
+      "depth_start_m": 0.45,
+      "depth_increment_m": 0.14,
+      "vehicle_capacity_kg": 2500,
+      "vehicles_per_depot": 2,
+      "depot_water_stock_litres": 5000,
+      "water_litres_per_person": 4,
+      "impassable_demo_links": [
+        2
+      ]
+    },
+    "GSP2025": {
+      "zone_count": 4,
+      "zone_radius_m": 525,
+      "zone_spacing_m": 1550,
+      "persons_per_km2": 410,
+      "depth_start_m": 0.35,
+      "depth_increment_m": 0.18,
+      "vehicle_capacity_kg": 1450,
+      "vehicles_per_depot": 1,
+      "depot_water_stock_litres": 2900,
+      "water_litres_per_person": 4,
+      "impassable_demo_links": [
+        1
+      ]
+    }
+  }
+}

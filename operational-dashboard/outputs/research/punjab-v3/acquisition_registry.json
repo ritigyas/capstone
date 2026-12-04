@@ -1,0 +1,558 @@
+[
+  {
+    "file": "punjab_districts.geojson",
+    "bytes": 528585,
+    "sha256": "5a7e14ffa3c671bc5aaef71a89c88bdccc8333cfda0d15fb5af6e0812723d410",
+    "kind": "district_boundary",
+    "crs": "EPSG:4326"
+  },
+  {
+    "file": "copernicus_glo30_utm44n_30m.tif",
+    "bytes": 147323054,
+    "sha256": "1ce365259a5aec9c98bd5f1d58e03e266468bf9922036c7379593b0b38f76bfe",
+    "kind": "terrain",
+    "units": "m",
+    "vertical_datum": "EGM2008",
+    "product": "Copernicus GLO-30 DSM",
+    "crs": "EPSG:32644",
+    "transform": [
+      30.0,
+      0.0,
+      -169050.0,
+      0.0,
+      -30.0,
+      3673140.0
+    ],
+    "bounds": [
+      -169050.0,
+      3440340.0,
+      32700.0,
+      3673140.0
+    ],
+    "resolution": [
+      30.0,
+      30.0
+    ],
+    "width": 6725,
+    "height": 7760,
+    "nodata": -9999.0,
+    "band_count": 1
+  },
+  {
+    "file": "ghsl_2025_punjab_100m.tif",
+    "bytes": 3024558,
+    "sha256": "e66fe7bd32a44fa48ac77319bf43f0c50c38e9efc52a59161b1cd1a804882888",
+    "kind": "residential_population",
+    "epoch": 2025,
+    "units": "people per native cell",
+    "product": "JRC GHS-POP R2023A 2025 projection",
+    "crs": "ESRI:54009",
+    "transform": [
+      100.0,
+      0.0,
+      6728000.0,
+      0.0,
+      -100.0,
+      3968100.0
+    ],
+    "bounds": [
+      6728000.0,
+      3802700.0,
+      6863900.0,
+      3968100.0
+    ],
+    "resolution": [
+      100.0,
+      100.0
+    ],
+    "width": 1359,
+    "height": 1654,
+    "nodata": -200.0,
+    "band_count": 1
+  },
+  {
+    "file": "punjab_osm_segments.json.gz",
+    "bytes": 22610354,
+    "sha256": "9f013d6a3514565f1f7d134b55153477b77f9dafa3169ca9e077611b2d269683",
+    "kind": "roads",
+    "crs": "EPSG:4326",
+    "snapshot": "2026-11-23T21:21:17Z",
+    "product": "Geofabrik Northern Zone / OpenStreetMap"
+  },
+  {
+    "file": "pb_2025_31_08_06.tif",
+    "bytes": 905372,
+    "sha256": "292f2a5fffd96a76bbf886395b4e754b1d75a08ad2245ed3fd1d7ffe42fab403",
+    "kind": "reference_positive_map",
+    "acquired_at": "2025-08-31T06:00:00+05:30",
+    "phase": "event",
+    "valid_dry_available": false,
+    "sensor": "RISAT-1A MRS",
+    "map_id": "2025/FL/PB/4/31082025",
+    "product_id": "pb_2025_31_08_06",
+    "processing": "Published NRSC Bhuvan WCS raster",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.0003709677419354857,
+      0.0,
+      74.47,
+      0.0,
+      -0.00033478260869565046,
+      32.23
+    ],
+    "bounds": [
+      74.47,
+      31.46,
+      75.62,
+      32.23
+    ],
+    "resolution": [
+      0.0003709677419354857,
+      0.00033478260869565046
+    ],
+    "width": 3100,
+    "height": 2300,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "pb_2025_31_08_18.tif",
+    "bytes": 1458180,
+    "sha256": "25509ef4d17e59239b9192e6758a307f84a3c95031dca5a0fe9e775bfdff2e3e",
+    "kind": "reference_positive_map",
+    "acquired_at": "2025-08-31T18:00:00+05:30",
+    "phase": "event",
+    "valid_dry_available": false,
+    "sensor": "RISAT-1A MRS",
+    "map_id": "2025/FL/PB/05/31082025",
+    "product_id": "pb_2025_31_08_18",
+    "processing": "Published NRSC Bhuvan WCS raster",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.00031081081081081233,
+      0.0,
+      74.47,
+      0.0,
+      -0.00027017543859648985,
+      32.23
+    ],
+    "bounds": [
+      74.47,
+      31.46,
+      75.62,
+      32.23
+    ],
+    "resolution": [
+      0.00031081081081081233,
+      0.00027017543859648985
+    ],
+    "width": 3700,
+    "height": 2850,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "pb_2025_04_09_06.tif",
+    "bytes": 905372,
+    "sha256": "d05fdbadc23889f4cd66e8c2208e8cc54c6587bc3f11d1a0e78f0c9200918258",
+    "kind": "reference_positive_map",
+    "acquired_at": "2025-09-04T06:00:00+05:30",
+    "phase": "event",
+    "valid_dry_available": false,
+    "sensor": "Sentinel-1A",
+    "map_id": "2025/FL/PB/07/04092025",
+    "product_id": "pb_2025_04_09_06",
+    "processing": "Published NRSC Bhuvan WCS raster",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.0003709677419354857,
+      0.0,
+      74.47,
+      0.0,
+      -0.00033478260869565046,
+      32.23
+    ],
+    "bounds": [
+      74.47,
+      31.46,
+      75.62,
+      32.23
+    ],
+    "resolution": [
+      0.0003709677419354857,
+      0.00033478260869565046
+    ],
+    "width": 3100,
+    "height": 2300,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "pb_2025_05_09_18.tif",
+    "bytes": 905372,
+    "sha256": "83d9bfdef3448030c9302a226ab598d88f8e969a7418147290e4daa926265e4b",
+    "kind": "reference_positive_map",
+    "acquired_at": "2025-09-05T18:00:00+05:30",
+    "phase": "event",
+    "valid_dry_available": false,
+    "sensor": null,
+    "map_id": null,
+    "product_id": "pb_2025_05_09_18",
+    "processing": "Published NRSC Bhuvan WCS raster",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.0003709677419354857,
+      0.0,
+      74.47,
+      0.0,
+      -0.00033478260869565046,
+      32.23
+    ],
+    "bounds": [
+      74.47,
+      31.46,
+      75.62,
+      32.23
+    ],
+    "resolution": [
+      0.0003709677419354857,
+      0.00033478260869565046
+    ],
+    "width": 3100,
+    "height": 2300,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "pb_2025_07_09_18.tif",
+    "bytes": 905372,
+    "sha256": "88379824e63bf2deedc4277b6435851a042620f2c4a04f949f8381b7c6c27e99",
+    "kind": "reference_positive_map",
+    "acquired_at": "2025-09-07T18:00:00+05:30",
+    "phase": "event",
+    "valid_dry_available": false,
+    "sensor": null,
+    "map_id": null,
+    "product_id": "pb_2025_07_09_18",
+    "processing": "Published NRSC Bhuvan WCS raster",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.0003709677419354857,
+      0.0,
+      74.47,
+      0.0,
+      -0.00033478260869565046,
+      32.23
+    ],
+    "bounds": [
+      74.47,
+      31.46,
+      75.62,
+      32.23
+    ],
+    "resolution": [
+      0.0003709677419354857,
+      0.00033478260869565046
+    ],
+    "width": 3100,
+    "height": 2300,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "pb_2025_08_09_18.tif",
+    "bytes": 905372,
+    "sha256": "0f08c2f8777af4295779ec57dd953138b0d7b6ecb1150ab07a49ce79efb5b1d5",
+    "kind": "reference_positive_map",
+    "acquired_at": "2025-09-08T18:00:00+05:30",
+    "phase": "event",
+    "valid_dry_available": false,
+    "sensor": null,
+    "map_id": null,
+    "product_id": "pb_2025_08_09_18",
+    "processing": "Published NRSC Bhuvan WCS raster",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.0003709677419354857,
+      0.0,
+      74.47,
+      0.0,
+      -0.00033478260869565046,
+      32.23
+    ],
+    "bounds": [
+      74.47,
+      31.46,
+      75.62,
+      32.23
+    ],
+    "resolution": [
+      0.0003709677419354857,
+      0.00033478260869565046
+    ],
+    "width": 3100,
+    "height": 2300,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "pb_2025_12_09_06.tif",
+    "bytes": 905372,
+    "sha256": "d8ac7f1da0f8a8297733bf6656595acc0c34c8f8eb407e4edb8db7cd1c67d1c2",
+    "kind": "reference_positive_map",
+    "acquired_at": "2025-09-12T06:00:00+05:30",
+    "phase": "event",
+    "valid_dry_available": false,
+    "sensor": null,
+    "map_id": null,
+    "product_id": "pb_2025_12_09_06",
+    "processing": "Published NRSC Bhuvan WCS raster",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.0003709677419354857,
+      0.0,
+      74.47,
+      0.0,
+      -0.00033478260869565046,
+      32.23
+    ],
+    "bounds": [
+      74.47,
+      31.46,
+      75.62,
+      32.23
+    ],
+    "resolution": [
+      0.0003709677419354857,
+      0.00033478260869565046
+    ],
+    "width": 3100,
+    "height": 2300,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "pb_2025_13_09_10.tif",
+    "bytes": 1458180,
+    "sha256": "e4aa9fe6d9fe03e2f66d1a1eb3dd44a762ddf4c5d8dfca2266b396b63d885484",
+    "kind": "reference_positive_map",
+    "acquired_at": "2025-09-13T10:00:00+05:30",
+    "phase": "event",
+    "valid_dry_available": false,
+    "sensor": null,
+    "map_id": null,
+    "product_id": "pb_2025_13_09_10",
+    "processing": "Published NRSC Bhuvan WCS raster",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.00031081081081081233,
+      0.0,
+      74.47,
+      0.0,
+      -0.00027017543859648985,
+      32.23
+    ],
+    "bounds": [
+      74.47,
+      31.46,
+      75.62,
+      32.23
+    ],
+    "resolution": [
+      0.00031081081081081233,
+      0.00027017543859648985
+    ],
+    "width": 3700,
+    "height": 2850,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "pb_2025_17_09_10.tif",
+    "bytes": 1458180,
+    "sha256": "0c2d890c8144ad4612c9fa87779a60773256435788a3264b5170f8a5c2d552c8",
+    "kind": "reference_positive_map",
+    "acquired_at": "2025-09-17T10:00:00+05:30",
+    "phase": "event",
+    "valid_dry_available": false,
+    "sensor": null,
+    "map_id": null,
+    "product_id": "pb_2025_17_09_10",
+    "processing": "Published NRSC Bhuvan WCS raster",
+    "crs": "EPSG:4326",
+    "transform": [
+      0.00031081081081081233,
+      0.0,
+      74.47,
+      0.0,
+      -0.00027017543859648985,
+      32.23
+    ],
+    "bounds": [
+      74.47,
+      31.46,
+      75.62,
+      32.23
+    ],
+    "resolution": [
+      0.00031081081081081233,
+      0.00027017543859648985
+    ],
+    "width": 3700,
+    "height": 2850,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "Amritsar_UNet_S1_prediction.tif",
+    "bytes": 316514,
+    "sha256": "32854d22b5d53248bcf5370351fcfff617186e8d600dac94ffce966518ed39e3",
+    "kind": "legacy_model_mask",
+    "district": "ASR2025",
+    "source_model": "unet_sar",
+    "sensor": "Sentinel-1",
+    "acquired_at": null,
+    "checkpoint": null,
+    "phase": null,
+    "processing": null,
+    "cloud_coverage": null,
+    "validity": "legacy zero conflates dry and NoData",
+    "crs": "EPSG:32644",
+    "transform": [
+      10.0,
+      0.0,
+      -123310.0,
+      0.0,
+      -10.0,
+      3570370.0
+    ],
+    "bounds": [
+      -123310.0,
+      3488260.0,
+      -42920.0,
+      3570370.0
+    ],
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "width": 8039,
+    "height": 8211,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "Amritsar_Prithvi_S2_prediction.tif",
+    "bytes": 798985,
+    "sha256": "64e9954a0a66528a39bed87ec6cc0638917c653cfc7e9efaff724457bdf7939e",
+    "kind": "legacy_model_mask",
+    "district": "ASR2025",
+    "source_model": "prithvi_optical",
+    "sensor": "Sentinel-2",
+    "acquired_at": null,
+    "checkpoint": null,
+    "phase": null,
+    "processing": null,
+    "cloud_coverage": null,
+    "validity": "legacy zero conflates dry and NoData",
+    "crs": "EPSG:32644",
+    "transform": [
+      10.0,
+      0.0,
+      -123310.0,
+      0.0,
+      -10.0,
+      3570370.0
+    ],
+    "bounds": [
+      -123310.0,
+      3488260.0,
+      -42920.0,
+      3570370.0
+    ],
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "width": 8039,
+    "height": 8211,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "Gurdaspur_UNet_S1_prediction.tif",
+    "bytes": 343886,
+    "sha256": "8f4c48422f40bcf8e4c25fb80131237c667661b67d68b863d750e65ce49b44ea",
+    "kind": "legacy_model_mask",
+    "district": "GSP2025",
+    "source_model": "unet_sar",
+    "sensor": "Sentinel-1",
+    "acquired_at": null,
+    "checkpoint": null,
+    "phase": null,
+    "processing": null,
+    "cloud_coverage": null,
+    "validity": "legacy zero conflates dry and NoData",
+    "crs": "EPSG:32644",
+    "transform": [
+      10.0,
+      0.0,
+      -67810.0,
+      0.0,
+      -10.0,
+      3639550.0
+    ],
+    "bounds": [
+      -67810.0,
+      3541390.0,
+      7910.0,
+      3639550.0
+    ],
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "width": 7572,
+    "height": 9816,
+    "nodata": 0.0,
+    "band_count": 1
+  },
+  {
+    "file": "Gurdaspur_Prithvi_S2_prediction.tif",
+    "bytes": 269941,
+    "sha256": "008bd14724863a2d7897e53eb7788083a2db29f5201d8a54147ca915c7d076e9",
+    "kind": "legacy_model_mask",
+    "district": "GSP2025",
+    "source_model": "prithvi_optical",
+    "sensor": "Sentinel-2",
+    "acquired_at": null,
+    "checkpoint": null,
+    "phase": null,
+    "processing": null,
+    "cloud_coverage": null,
+    "validity": "legacy zero conflates dry and NoData",
+    "crs": "EPSG:32644",
+    "transform": [
+      10.0,
+      0.0,
+      -67810.0,
+      0.0,
+      -10.0,
+      3639550.0
+    ],
+    "bounds": [
+      -67810.0,
+      3541390.0,
+      7910.0,
+      3639550.0
+    ],
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "width": 7572,
+    "height": 9816,
+    "nodata": 0.0,
+    "band_count": 1
+  }
+]

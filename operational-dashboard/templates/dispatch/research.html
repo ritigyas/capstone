@@ -1,0 +1,93 @@
+{% load static l10n %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page == "research" %}Real-world validation{% else %}Population &amp; relief{% endif %} | Precision Relief</title>
+  <link rel="stylesheet" href="{% static 'dispatch/command_dashboard.css' %}?v=11">
+</head>
+<body>
+  <header class="topbar"><div class="brand-mark" aria-hidden="true">PR</div><div class="brand"><strong>Precision Relief</strong><span>Punjab floods, 2025</span></div></header>
+  <main class="page-shell report-shell">
+    {% include "dispatch/report_nav.html" %}
+    <section class="intro-row report-intro">
+      <div>
+        {% if page == "research" %}<h1>Real-world validation</h1><p class="subhead">See where the district maps agree with satellite-mapped flooding.</p>
+        {% else %}<h1>Population &amp; relief planning</h1><p class="subhead">Explore possible needs and access for planning. Field teams must verify actual needs and closures.</p>{% endif %}
+      </div>
+      {% if district %}<form class="controls report-controls" method="get">
+        <label for="district-pick">District</label><select id="district-pick" name="district">
+          {% for item in districts %}<option value="{{ item.id }}"{% if item.id == district.id %} selected{% endif %}>{{ item.name }}</option>{% endfor %}
+        </select>
+        {% if page == "planning" %}<label for="plan-model">Model</label><select id="plan-model" name="model">
+          {% for key, label in models.items %}<option value="{{ key }}"{% if key == model %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>{% endif %}
+        <button class="button button-primary" type="submit">Apply</button>
+      </form>{% endif %}
+    </section>
+    {% if release %}
+      <section class="panel reference-panel">
+        <h2>Flood map compared with NRSC</h2>
+        <p class="muted">Release {{ release.release_id }} · 30 m study grid in UTM 43N · Historical checkpoint and acquisition time unavailable</p>
+        <p>These scores compare areas marked as flooded. The reference shows mapped water. The exact acquisition dates and clear-sky coverage of the original model inputs are unavailable, so a full Punjab accuracy score remains unavailable.</p>
+        <div class="table-scroll"><table aria-label="Flood footprint overlap">
+          <thead><tr><th scope="col">Method</th><th scope="col">Mapped area (km²)</th><th scope="col">Shared area (km²)</th><th scope="col">Reference water found</th><th scope="col">Flood area overlap</th></tr></thead>
+          <tbody>{% for row in spatial %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.prediction_km2|floatformat:2 }}</td><td>{{ row.intersection_km2|floatformat:2 }}</td><td>{{ row.recovery_percent }}</td><td>{{ row.overlap_percent }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+                {% if release.legacy_raster_extent.unet_sar %}
+          <p class="muted">The original U-Net raster bounds covered {{ release.legacy_raster_extent.unet_sar.district_raster_extent_share|floatformat:3 }} of the district. This fraction describes the file bounds. Clear or valid imagery coverage remains unknown.</p>
+        {% endif %}
+        <p class="muted">The earlier-map methods use only NRSC observations before the check date.</p>
+        {% for flag in release.anomaly_flags %}<p class="diagnostic"><strong>Review {{ flag.label }}.</strong> {{ flag.reason }} The original estimate remains visible.</p>{% endfor %}
+        {% if quality_checks %}<details><summary>Historical model quality checks</summary><ul>
+          {% for record in quality_checks %}<li><strong>{{ record.name }}</strong><ul>{% for item in record.warnings %}<li>{{ item }}</li>{% endfor %}</ul></li>{% endfor %}
+        </ul></details>{% endif %}
+        {% if fusion_trials %}<details><summary>Experimental terrain and sensor weighting checks</summary>
+          <p>The check map was withheld. Historical image dates are unknown, so these are retrospective comparisons. The default reconstruction uses all nine dated NRSC maps and has no independent score against an input map.</p>
+          <ul>{% for trial in fusion_trials %}<li>{{ trial.name }} · {{ trial.iou }} overlap</li>{% endfor %}</ul>
+        </details>{% endif %}
+        <details><summary>View the flood comparison map</summary><img src="{% url 'research-overlay' district.id %}" loading="lazy" style="max-width:100%;height:auto" alt="Six maps comparing candidate water with the satellite reference"></details>
+      </section>
+      <section class="panel reference-panel">
+        <h2>Residents in or near flooding</h2>
+        <p>Inside the footprint or within 500 m.</p>
+        <div class="table-scroll"><table aria-label="500 m population comparison"><thead><tr><th scope="col">Assessment</th><th scope="col">Residents</th><th scope="col">Difference from report</th></tr></thead>
+        <tbody>{% for row in population_rows %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.estimated }}</td><td>{{ row.gap }}</td></tr>{% endfor %}</tbody></table></div>
+        <details><summary>Explore other distances around NRSC-mapped water</summary>
+        <div class="table-scroll"><table aria-label="Exposure within distances of water"><thead><tr><th scope="col">Distance</th><th scope="col">Residents</th></tr></thead><tbody>
+          {% for key, value in population.items %}{% if key == "100" or key == "250" or key == "500" or key == "1000" %}<tr><th scope="row">{{ key }} m</th><td>{{ value }}</td></tr>{% endif %}{% endfor %}
+        </tbody></table></div>
+        <p class="muted">The estimated district population represented on the analysis grid is {{ population.district_total }}. Living near mapped water indicates possible disruption. The flood depth layer is a terrain-based estimate awaiting validation.</p></details>
+      </section>
+      <footer><a href="{% url 'research-api' district.id %}">Open research JSON</a></footer>
+    {% elif planning %}
+      <section class="panel reference-panel">
+        <h2>Household water planning scenarios</h2>
+        {% if planning.reference_relief %}
+        <p>{{ planning.source_label }}. Residents in or near flooding · {{ nearby_population }}. Inside the footprint or within 500 m.</p>
+        <p>{{ reference_water }} litres over {{ planning.reference_relief.window_days }} day. Basis {{ planning.reference_relief.kind }}. This scenario also appears on the Flood Overview. <a href="{{ planning.water_standard }}" target="_blank" rel="noopener">Sphere handbook</a></p>
+        {% else %}
+        <p>These scenarios ask what the daily water need would be if 25%, 50%, or 100% of residents in or near flooding needed support. They use 15 litres per person per day for drinking, cooking, and hygiene. <a href="{{ planning.water_standard }}" target="_blank" rel="noopener">Sphere Handbook</a></p>
+        <div class="table-scroll"><table aria-label="Planning scenarios">
+          <thead><tr><th scope="col">Scenario</th><th scope="col">People needing support in scenario</th><th scope="col">Litres per day</th></tr></thead>
+          <tbody>{% for row in scenarios %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.people }}</td><td>{{ row.water }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+        {% endif %}
+      </section>
+      <section class="panel reference-panel">
+        <h2>Road access and dispatch readiness</h2>
+        <p>{{ planning.modeled_road_intersections|default_if_none:"Unknown" }} road segments intersect the modeled water. Confirmed closure information is unavailable. A road approach in the model needs field verification.</p>
+        {% if planning.dispatch_inputs %}<p>{{ planning.dispatch_inputs.status }}</p>{% else %}<p>Depots linked to the dispatch graph: {{ planning.depot_count }}. Available vehicles recorded: {{ planning.available_vehicles }}. {% if not planning.operational_road_graph_loaded %}The district dispatch graph is unavailable.{% endif %}</p>{% endif %}
+        {% if planning.modeled_cluster_residents_without_approach != None %}<p>Estimated residents in mapped zones with no modeled road approach: {{ planning.modeled_cluster_residents_without_approach }}. Field isolation status is unknown.</p>{% endif %}
+        <details><summary>See zones to review first</summary>
+          <p>{% if planning.reference_relief %}Zones with more estimated residents appear first. Every zone still needs field verification.{% else %}Zones are ordered by estimated exposure multiplied by the average modeled depth. Every zone still needs field verification.{% endif %}</p>
+          <div class="table-scroll"><table aria-label="Relief priority review"><thead><tr><th scope="col">Zone</th><th scope="col">Residents in or near flooding<br><small>Inside the footprint or within 500 m</small></th><th scope="col">Average depth estimate (m)</th><th scope="col">Modeled road approach</th></tr></thead><tbody>
+            {% for zone in planning.zones %}<tr><th scope="row">{{ zone.name }}</th><td>{{ zone.residents_in_or_near_flooding|default_if_none:"Unknown" }}</td><td>{{ zone.mean_depth_proxy_m|floatformat:2 }}</td><td>{% if zone.access == "modeled_approach_found" %}Found in scenario{% elif zone.access == "no_approach_found_in_scenario" %}None found in scenario{% else %}Unknown{% endif %}</td></tr>{% endfor %}
+          </tbody></table></div>
+        </details>
+      </section>
+      <footer><a href="{% url 'planning-api' district.id %}?model={{ model }}">Open planning JSON</a></footer>
+    {% else %}<p class="panel">No completed results are available for this selection.</p>{% endif %}
+  </main>
+</body>
+</html>

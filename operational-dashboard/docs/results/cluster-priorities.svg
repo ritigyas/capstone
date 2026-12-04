@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500" role="img" aria-labelledby="title desc">
+  <title id="title">Stored synthetic cluster priority scores</title>
+  <desc id="desc">Horizontal bars show priority scores for six demo clusters. Cluster 5 has the top score and is the single persisted route stop; four other active clusters are unassigned; Cluster 3 is normal.</desc>
+  <rect width="980" height="500" fill="#f8fafc"/>
+  <text x="44" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Cluster priority scores — stored demo run</text>
+  <text x="44" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Priority score is a normalized ranking output, not a probability or validated risk measure</text>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <path d="M200 112V386 M370 112V386 M540 112V386 M710 112V386 M880 112V386"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">
+    <text x="200" y="410">0.00</text><text x="370" y="410">0.10</text><text x="540" y="410">0.20</text><text x="710" y="410">0.30</text><text x="880" y="410">0.40</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#334155" text-anchor="end">
+    <text x="180" y="145">Cluster-5</text><text x="180" y="187">Cluster-2</text><text x="180" y="229">Cluster-4</text><text x="180" y="271">Cluster-6</text><text x="180" y="313">Cluster-1</text><text x="180" y="355">Cluster-3</text>
+  </g>
+  <g>
+    <rect x="200" y="126" width="324" height="25" rx="5" fill="#16a34a"/><rect x="200" y="168" width="301" height="25" rx="5" fill="#f59e0b"/><rect x="200" y="210" width="287" height="25" rx="5" fill="#f59e0b"/><rect x="200" y="252" width="247" height="25" rx="5" fill="#f59e0b"/><rect x="200" y="294" width="206" height="25" rx="5" fill="#f59e0b"/><rect x="200" y="336" width="64" height="25" rx="5" fill="#94a3b8"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#0f172a">
+    <text x="534" y="144">0.390693 · relief_dispatched · saved stop</text><text x="511" y="186">0.363115 · at_risk · unassigned</text><text x="497" y="228">0.337290 · at_risk · unassigned</text><text x="457" y="270">0.290009 · at_risk · unassigned</text><text x="416" y="312">0.241698 · at_risk · unassigned</text><text x="274" y="354">0.074683 · normal · not eligible</text>
+  </g>
+  <rect x="44" y="438" width="892" height="36" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="60" y="461" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#9a3412">Five clusters were active routing candidates; one was assigned and four were left unassigned in the persisted run.</text>
+</svg>

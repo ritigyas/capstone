@@ -1,0 +1,66 @@
+<section class="panel">
+  <h2>Assessment workflow</h2>
+  <ol class="workflow">
+    <li><span>1</span> Satellite and reference data</li>
+    <li><span>2</span> Reference-assisted flood reconstruction</li>
+    <li><span>3</span> Terrain and population analysis</li>
+    <li><span>4</span> Risk and relief prioritization</li>
+    <li><span>5</span> Hazard-aware logistics optimization</li>
+  </ol>
+  <p>The operational footprint combines dated NRSC positive-inundation observations. Unobserved areas remain unknown. Supplementary predictions require dated scene metadata, spatial agreement, terrain support and quality screening.</p>
+  {% if model_pixels %}<p>The installed release includes {{ model_pixels|floatformat:"0g" }} screened supplementary model pixels.</p>
+  {% else %}<p><strong>The installed operational footprint contains no supplementary model pixels.</strong> The archived Punjab model masks lack attributable acquisition dates. Their role in this release is retrospective research.</p>{% endif %}
+  <details><summary>Population, terrain and road methods</summary>
+    <p>GHS-POP cells are allocated fractionally to the closest flood component and one distance band. The terrain model estimates depth from supported local flood margins. Directed OpenStreetMap edges that intersect inundation are screened for routing scenarios.</p>
+  </details>
+</section>
+<section class="panel section">
+  <h2>Spatial validation</h2>
+  {% if check_date %}<p>Comparison against the NRSC observation at <time datetime="{{ check_date }}">{{ check_date }}</time>.</p>{% endif %}
+  {% if comparisons %}
+    {% include 'dispatch/agreement_table.html' with rows=comparisons %}
+    {% if differences %}
+      <dl class="inline-stats">
+        <div><dt>Reference flood recall change</dt><dd>{{ differences.recall|floatformat:2 }} pp</dd></div>
+        <div><dt>Spatial overlap change</dt><dd>{{ differences.iou|floatformat:2 }} pp</dd></div>
+        <div><dt>Reference-map precision change</dt><dd>{{ differences.precision|floatformat:2 }} pp</dd></div>
+      </dl>
+    {% endif %}
+  {% else %}<p>Published comparison results are unavailable for this district.</p>{% endif %}
+  <p>The dated baseline uses only earlier NRSC observations. The supplementary row is a retrospective experiment using historical model masks with unknown acquisition dates. The comparison observation was withheld from the reconstruction being scored. Independence of the historical sensors and experimental settings from that observation is unverified.</p>
+  <p class="muted">Precision and F1 here measure agreement with mapped reference positives. Confirmed dry coverage is unavailable. The cumulative operational footprint includes the comparison date and has no independent validation score.</p>
+  {% if rolling %}
+    <details><summary>Forward-temporal NRSC checks</summary>
+      <p>Each target is checked against a reconstruction from earlier NRSC observations.</p>
+      {% include 'dispatch/agreement_table.html' with rows=rolling %}
+    </details>
+  {% endif %}
+</section>
+<section class="panel section">
+  <h2>Assessment limitations</h2>
+  <ul class="compact-list">
+    <li>Satellite observations can miss inundation between acquisitions or where coverage is incomplete.</li>
+    <li>Residential exposure estimates differ in scope from government-reported impacts.</li>
+    <li>Terrain-derived depths, road disruptions, and travel times require local verification.</li>
+    <li>Depot stock, fleet availability, and relief consumption assumptions describe planning scenarios.</li>
+  </ul>
+</section>
+<section class="panel section">
+  <h2>Data sources</h2>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Source</th><th scope="col">Date, resolution and coverage</th></tr></thead>
+    <tbody>{% for name, detail, link in sources %}<tr><th scope="row">{% if link %}<a href="{{ link }}">{{ name }}</a>{% else %}{{ name }}{% endif %}</th><td>{{ detail }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% if observations %}<details><summary>NRSC observation dates</summary><ul class="observation-list">{% for stamp in observations %}<li><time datetime="{{ stamp }}">{{ stamp }}</time></li>{% endfor %}</ul></details>{% endif %}
+</section>
+<section class="panel section">
+  <details><summary>Technical appendix</summary>
+    <p>Individual model comparisons, benchmark results, and exploratory research remain available here.</p>
+    <ul class="compact-list">
+      <li><a href="{% url 'model-comparison' %}?district={{ district.pk }}">Archived model comparison</a></li>
+      <li><a href="{% url 'model-accuracy' %}?district={{ district.pk }}">Held-out model benchmark and limitations</a></li>
+      <li><a href="{% url 'research' %}?district={{ district.pk }}">Research diagnostics and raster overlays</a></li>
+    </ul>
+    {% if experiments %}<h3>Quality-screened spatial sensitivity trials</h3>{% include 'dispatch/agreement_table.html' with rows=experiments %}{% endif %}
+  </details>
+</section>
+

@@ -1,0 +1,88 @@
+{
+  "observation": null,
+  "sar_input_units": "db",
+  "optical_profile": null,
+  "threshold": 0.5,
+  "tile_size": 224,
+  "stride": 112,
+  "checkpoint_sha256": "1025ca0465d9c9a8daff2b0a67a44c3164c6356ace0f82856e9c4c49553d46e5",
+  "scl_cloud_or_shadow_fraction_of_classified_pixels": null,
+  "stored_input_bands": [
+    {
+      "band": "VV",
+      "min": -50.74601745605469,
+      "max": 1.4039870500564575,
+      "mean": -15.863529205322266,
+      "std": 6.302379608154297
+    },
+    {
+      "band": "VH",
+      "min": -53.53538131713867,
+      "max": -6.851314067840576,
+      "mean": -23.193880081176758,
+      "std": 7.87841272354126
+    }
+  ],
+  "physical_input_bands": [
+    {
+      "band": "VV",
+      "min": -35.0,
+      "max": 0.0,
+      "mean": -15.853987693786621,
+      "std": 6.267266750335693
+    },
+    {
+      "band": "VH",
+      "min": -35.0,
+      "max": -6.851314067840576,
+      "mean": -22.7762451171875,
+      "std": 6.935445785522461
+    }
+  ],
+  "valid_fraction": 1.0,
+  "probability_histogram": {
+    "edges": [
+      0.0,
+      0.1,
+      0.2,
+      0.30000000000000004,
+      0.4,
+      0.5,
+      0.6000000000000001,
+      0.7000000000000001,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "pixels": [
+      0,
+      63176,
+      21564,
+      5886,
+      3967,
+      5124,
+      8953,
+      15246,
+      54049,
+      84179
+    ]
+  },
+  "predicted_flood_pixels": 167551,
+  "predicted_fraction_of_valid": 0.6391563415527344,
+  "largest_connected_flood_pixels": 166529,
+  "flood_pixels_in_nodata": 0,
+  "predicted_area_km2": null,
+  "crs": "EPSG:4326",
+  "transform": [
+    8.983152841195215e-05,
+    0.0,
+    92.99934742987124,
+    0.0,
+    -8.983152841195215e-05,
+    26.63037693466639
+  ],
+  "dimensions": [
+    512,
+    512
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "chip": "India_1017769",
+  "split": "train",
+  "use": "Single-scene execution and threshold diagnostic",
+  "models": {
+    "unet": [
+      {
+        "threshold": 0.5,
+        "valid_pixels": 172971,
+        "true_positive": 94287,
+        "false_positive": 27837,
+        "false_negative": 3856,
+        "flood_iou": 0.7484283219558661
+      }
+    ],
+    "prithvi": [
+      {
+        "threshold": 0.5,
+        "valid_pixels": 172971,
+        "true_positive": 95854,
+        "false_positive": 29339,
+        "false_negative": 2289,
+        "flood_iou": 0.7519022293343374
+      },
+      {
+        "threshold": 0.65,
+        "valid_pixels": 172971,
+        "true_positive": 94252,
+        "false_positive": 22995,
+        "false_negative": 3891,
+        "flood_iou": 0.7780547804982747
+      }
+    ]
+  }
+}

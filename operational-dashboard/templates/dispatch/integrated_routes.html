@@ -1,0 +1,54 @@
+{% load static %}
+{% if routes_available %}
+<form class="toolbar route-form" method="get">
+  <input type="hidden" name="district" value="{{ district.pk }}">
+  <label>Relief origin <select name="depot">{% for depot in depots %}<option value="{{ forloop.counter0 }}"{% if forloop.counter0 == chosen_depot %} selected{% endif %}>{{ depot.name }}</option>{% endfor %}</select></label>
+  <label>Destination relief zone <select name="zone" required>
+    <option value="">Select a relief zone</option>
+    {% for zone in zones %}<option value="{{ zone.id }}"{% if zone.id == chosen_zone %} selected{% endif %}>Relief zone {{ zone.id }} · {{ zone.severity.priority|capfirst }}</option>{% endfor %}
+  </select></label>
+  <label>Objective <select name="objective">{% for key, label in objective_choices.items %}<option value="{{ key }}"{% if key == objective %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <button type="submit">Calculate route</button>
+</form>
+{% else %}<p class="panel notice">No route inputs are available for this assessment.</p>{% endif %}
+{% if route %}
+<section class="kpis route-kpis" aria-label="Route comparison">
+  <article><span>Baseline distance</span><strong>{{ route.baseline.distance_km|floatformat:2 }} <small>km</small></strong></article>
+  <article><span>Recommended distance</span><strong>{{ route.recommended.distance_km|floatformat:2 }} <small>km</small></strong></article>
+  <article><span>Baseline travel time</span><strong>{{ route.baseline.minutes|floatformat:1 }} <small>min</small></strong></article>
+  <article><span>Recommended travel time</span><strong>{{ route.recommended.minutes|floatformat:1 }} <small>min</small></strong></article>
+  <article><span>Distance difference</span><strong>{{ route.distance_change|floatformat:2 }} <small>km</small></strong></article>
+  <article><span>Time difference</span><strong>{{ route.minutes_change|floatformat:1 }} <small>min</small></strong></article>
+</section>
+<p class="result-status"><b>{{ route.status }}</b>{% if route.access_gap_m is not None %} · Staging point {{ route.access_gap_m|floatformat:"0g" }} m from the zone{% endif %}</p>
+{% elif calculated %}<p class="panel notice" role="status"><strong>No modeled road access found.</strong> Select another destination or origin to compare an approach.</p>{% endif %}
+<section class="panel map-panel">
+  <h2>{% if fleet %}Fleet dispatch map{% else %}Relief route map{% endif %}</h2>
+  <div id="map" class="map route-map" data-source="{% url 'integrated-map' district.pk %}" data-version="{{ assessment_version }}" data-route-page="true" aria-label="Interactive road approach map"></div>
+  <p class="map-status" role="status">Loading the assessment map…</p>
+  <div class="legend"><span><i class="baseline-swatch"></i>Baseline route</span><span><i class="recommended-swatch"></i>Recommended relief route</span><span><i class="disrupted-swatch"></i>Potential road disruption</span><span><i class="destination-swatch"></i>Destination</span><span><i class="staging-swatch"></i>Accessible staging point</span></div>
+  <p class="muted">Field verification required. Modeled travel times use assumed speeds by road type, so a shorter route can take longer.</p>
+  {{ route|json_script:"route-data" }}
+  {{ fleet_geometry|json_script:"fleet-data" }}
+</section>
+{% if route %}
+<details class="panel section road-sequence"><summary>Recommended road sequence</summary>
+  <ol>{% for step in route.recommended.steps %}<li>{{ step.road }} · {{ step.metres|floatformat:"0g" }} m</li>{% empty %}<li>No road sequence is available.</li>{% endfor %}</ol>
+</details>
+{% endif %}
+<section class="panel section">
+  <h2>Fleet dispatch plan</h2>
+  <p class="muted">Uses assumed truck capacities, depot stock, and an eight-hour round-trip limit.</p>
+  {% if fleet %}
+    <dl class="inline-stats"><div><dt>Vehicles assigned</dt><dd>{{ fleet.vehicle_count }}</dd></div><div><dt>Total distance</dt><dd>{{ fleet.distance_km|floatformat:2 }} km</dd></div><div><dt>Latest delivery</dt><dd>{{ fleet.latest_delivery_minutes|floatformat:1 }} min</dd></div></dl>
+    {% if fleet_rows %}
+    <div class="table-wrap"><table><thead><tr><th scope="col">Vehicle</th><th scope="col">Destination zones</th><th scope="col">Allocated load</th><th scope="col">Estimated round trip</th></tr></thead>
+      <tbody>{% for trip in fleet_rows %}<tr><th scope="row">{{ trip.vehicle.id }}</th><td>{% for stop in trip.stops %}{% if not forloop.first %}, {% endif %}{{ stop.cluster_id }}{% endfor %}</td><td>{{ trip.load|floatformat:"0g" }} kg</td><td>{{ trip.minutes|floatformat:1 }} min</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p>No loads could be assigned under these assumptions.</p>{% endif %}
+  {% else %}
+    <a class="button" href="{% url 'route-optimization' %}?district={{ district.pk }}&amp;fleet=1">Calculate fleet plan</a>
+    <a class="text-link" href="{% url 'relief-demand' %}?district={{ district.pk }}">Adjust planning assumptions</a>
+  {% endif %}
+</section>
+

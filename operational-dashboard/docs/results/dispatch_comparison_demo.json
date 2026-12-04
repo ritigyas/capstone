@@ -1,0 +1,317 @@
+{
+  "district": "DEMO01",
+  "flood_event_id": 1,
+  "comparison_note": "The unpruned baseline reuses priority scores produced by the flood-pruned run; only graph availability changes.",
+  "runs": [
+    {
+      "run_id": 4,
+      "created_at": "2026-11-24T11:14:13.460653+00:00",
+      "routing_mode": "flood_pruned",
+      "status": "routed",
+      "pruned_edges": 12,
+      "islanded_nodes": 1,
+      "clusters_covered": 1,
+      "clusters_unassigned": 4,
+      "total_distance_m": 26400.0,
+      "total_time_s": 3168.0,
+      "total_priority_covered": 0.390693,
+      "routes": [
+        {
+          "total_distance_m": 26400.0,
+          "total_time_s": 3168.0,
+          "total_priority_covered": 0.390693
+        }
+      ],
+      "cluster_assignment_diagnostics": {
+        "2": {
+          "cluster": "Cluster-2",
+          "demand_kg": 1590,
+          "capacity_eligible_vehicle_ids": [],
+          "reachable_vehicle_ids": [],
+          "time_feasible_vehicle_ids": [],
+          "reasons": [
+            "demand_exceeds_all_vehicle_capacities"
+          ]
+        },
+        "4": {
+          "cluster": "Cluster-4",
+          "demand_kg": 1549,
+          "capacity_eligible_vehicle_ids": [],
+          "reachable_vehicle_ids": [],
+          "time_feasible_vehicle_ids": [],
+          "reasons": [
+            "demand_exceeds_all_vehicle_capacities"
+          ]
+        },
+        "6": {
+          "cluster": "Cluster-6",
+          "demand_kg": 1336,
+          "capacity_eligible_vehicle_ids": [],
+          "reachable_vehicle_ids": [],
+          "time_feasible_vehicle_ids": [],
+          "reasons": [
+            "demand_exceeds_all_vehicle_capacities"
+          ]
+        },
+        "1": {
+          "cluster": "Cluster-1",
+          "demand_kg": 1317,
+          "capacity_eligible_vehicle_ids": [],
+          "reachable_vehicle_ids": [],
+          "time_feasible_vehicle_ids": [],
+          "reasons": [
+            "demand_exceeds_all_vehicle_capacities"
+          ]
+        }
+      },
+      "configuration_snapshot": {
+        "flood_event": {
+          "id": 1,
+          "captured_at": "2026-08-02T18:37:14.531465+00:00",
+          "source_model": "fused",
+          "scene_reference": "demo-synthetic-scene",
+          "mean_confidence": 0.91,
+          "flood_extent_km2": 4.2
+        },
+        "district_id": 1,
+        "routing_mode": "flood_pruned",
+        "priority_scores_recomputed": true,
+        "settings": {
+          "golden_hour_seconds": 172800,
+          "edge_buffer_tolerance_m": 6.0,
+          "submerged_overlap_threshold": 0.3,
+          "priority_weights": {
+            "population": 0.35,
+            "flood_depth": 0.2,
+            "rate_of_rise": 0.15,
+            "isolation": 0.3
+          },
+          "vehicle_default_speeds_kmph": {
+            "boat": 12.0,
+            "truck": 30.0,
+            "amphibious": 18.0
+          },
+          "vrp_time_limit_seconds": 20
+        },
+        "candidate_clusters": [
+          {
+            "id": 5,
+            "name": "Cluster-5",
+            "road_node_osm_id": 46,
+            "priority_score": 0.390693,
+            "demand_kg": 756.0
+          },
+          {
+            "id": 2,
+            "name": "Cluster-2",
+            "road_node_osm_id": 26,
+            "priority_score": 0.363115,
+            "demand_kg": 1590.3
+          },
+          {
+            "id": 4,
+            "name": "Cluster-4",
+            "road_node_osm_id": 23,
+            "priority_score": 0.33729,
+            "demand_kg": 1549.1
+          },
+          {
+            "id": 6,
+            "name": "Cluster-6",
+            "road_node_osm_id": 34,
+            "priority_score": 0.290009,
+            "demand_kg": 1335.6
+          },
+          {
+            "id": 1,
+            "name": "Cluster-1",
+            "road_node_osm_id": 24,
+            "priority_score": 0.241698,
+            "demand_kg": 1317.0
+          }
+        ],
+        "vehicles": [
+          {
+            "id": 1,
+            "sab_id": 1,
+            "sab_road_node_osm_id": 1,
+            "vehicle_type": "boat",
+            "capacity_kg": 800.0,
+            "speed_kmph": 12.0
+          },
+          {
+            "id": 3,
+            "sab_id": 1,
+            "sab_road_node_osm_id": 1,
+            "vehicle_type": "boat",
+            "capacity_kg": 800.0,
+            "speed_kmph": 12.0
+          },
+          {
+            "id": 2,
+            "sab_id": 1,
+            "sab_road_node_osm_id": 1,
+            "vehicle_type": "truck",
+            "capacity_kg": 800.0,
+            "speed_kmph": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "run_id": 5,
+      "created_at": "2026-11-24T11:14:13.888745+00:00",
+      "routing_mode": "unpruned",
+      "status": "routed",
+      "pruned_edges": 0,
+      "islanded_nodes": 0,
+      "clusters_covered": 1,
+      "clusters_unassigned": 4,
+      "total_distance_m": 22000.0,
+      "total_time_s": 2640.0,
+      "total_priority_covered": 0.390693,
+      "routes": [
+        {
+          "total_distance_m": 22000.0,
+          "total_time_s": 2640.0,
+          "total_priority_covered": 0.390693
+        }
+      ],
+      "cluster_assignment_diagnostics": {
+        "2": {
+          "cluster": "Cluster-2",
+          "demand_kg": 1590,
+          "capacity_eligible_vehicle_ids": [],
+          "reachable_vehicle_ids": [],
+          "time_feasible_vehicle_ids": [],
+          "reasons": [
+            "demand_exceeds_all_vehicle_capacities"
+          ]
+        },
+        "4": {
+          "cluster": "Cluster-4",
+          "demand_kg": 1549,
+          "capacity_eligible_vehicle_ids": [],
+          "reachable_vehicle_ids": [],
+          "time_feasible_vehicle_ids": [],
+          "reasons": [
+            "demand_exceeds_all_vehicle_capacities"
+          ]
+        },
+        "6": {
+          "cluster": "Cluster-6",
+          "demand_kg": 1336,
+          "capacity_eligible_vehicle_ids": [],
+          "reachable_vehicle_ids": [],
+          "time_feasible_vehicle_ids": [],
+          "reasons": [
+            "demand_exceeds_all_vehicle_capacities"
+          ]
+        },
+        "1": {
+          "cluster": "Cluster-1",
+          "demand_kg": 1317,
+          "capacity_eligible_vehicle_ids": [],
+          "reachable_vehicle_ids": [],
+          "time_feasible_vehicle_ids": [],
+          "reasons": [
+            "demand_exceeds_all_vehicle_capacities"
+          ]
+        }
+      },
+      "configuration_snapshot": {
+        "flood_event": {
+          "id": 1,
+          "captured_at": "2026-08-02T18:37:14.531465+00:00",
+          "source_model": "fused",
+          "scene_reference": "demo-synthetic-scene",
+          "mean_confidence": 0.91,
+          "flood_extent_km2": 4.2
+        },
+        "district_id": 1,
+        "routing_mode": "unpruned",
+        "priority_scores_recomputed": false,
+        "settings": {
+          "golden_hour_seconds": 172800,
+          "edge_buffer_tolerance_m": 6.0,
+          "submerged_overlap_threshold": 0.3,
+          "priority_weights": {
+            "population": 0.35,
+            "flood_depth": 0.2,
+            "rate_of_rise": 0.15,
+            "isolation": 0.3
+          },
+          "vehicle_default_speeds_kmph": {
+            "boat": 12.0,
+            "truck": 30.0,
+            "amphibious": 18.0
+          },
+          "vrp_time_limit_seconds": 20
+        },
+        "candidate_clusters": [
+          {
+            "id": 5,
+            "name": "Cluster-5",
+            "road_node_osm_id": 46,
+            "priority_score": 0.390693,
+            "demand_kg": 756.0
+          },
+          {
+            "id": 2,
+            "name": "Cluster-2",
+            "road_node_osm_id": 26,
+            "priority_score": 0.363115,
+            "demand_kg": 1590.3
+          },
+          {
+            "id": 4,
+            "name": "Cluster-4",
+            "road_node_osm_id": 23,
+            "priority_score": 0.33729,
+            "demand_kg": 1549.1
+          },
+          {
+            "id": 6,
+            "name": "Cluster-6",
+            "road_node_osm_id": 34,
+            "priority_score": 0.290009,
+            "demand_kg": 1335.6
+          },
+          {
+            "id": 1,
+            "name": "Cluster-1",
+            "road_node_osm_id": 24,
+            "priority_score": 0.241698,
+            "demand_kg": 1317.0
+          }
+        ],
+        "vehicles": [
+          {
+            "id": 1,
+            "sab_id": 1,
+            "sab_road_node_osm_id": 1,
+            "vehicle_type": "boat",
+            "capacity_kg": 800.0,
+            "speed_kmph": 12.0
+          },
+          {
+            "id": 3,
+            "sab_id": 1,
+            "sab_road_node_osm_id": 1,
+            "vehicle_type": "boat",
+            "capacity_kg": 800.0,
+            "speed_kmph": 12.0
+          },
+          {
+            "id": 2,
+            "sab_id": 1,
+            "sab_road_node_osm_id": 1,
+            "vehicle_type": "truck",
+            "capacity_kg": 800.0,
+            "speed_kmph": 30.0
+          }
+        ]
+      }
+    }
+  ]
+}

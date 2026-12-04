@@ -1,0 +1,70 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ heading }} · Precision Relief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+  {% if page == 'flood' or page == 'routes' %}
+    <link rel="stylesheet" href="{% static 'dispatch/leaflet/leaflet.css' %}">
+    <script src="{% static 'dispatch/leaflet/leaflet.js' %}" defer></script>
+  {% endif %}
+  <link rel="stylesheet" href="{% static 'dispatch/integrated.css' %}?v=4">
+  <script src="{% static 'dispatch/integrated_map.js' %}?v=3" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame header-row">
+      <a class="brand" href="{% url 'command-dashboard-home' %}{% if district %}?district={{ district.pk }}{% endif %}">
+        <span class="brand-symbol" aria-hidden="true">+</span> Precision Relief
+      </a>
+      {% if districts %}
+        <form class="district-form" action="{{ current_url }}" method="get">
+          <label for="global-district">District</label>
+          <select id="global-district" name="district">
+            {% for option in districts %}
+              <option value="{{ option.pk }}"{% if option.pk == district.pk %} selected{% endif %}>{{ option.name }}</option>
+            {% endfor %}
+          </select>
+          <button class="quiet" type="submit">Switch</button>
+        </form>
+      {% endif %}
+    </div>
+    <nav class="frame navigation" aria-label="Dashboard pages">
+      <a href="{% url 'objective-one' %}">Objective 1 · Flood Detection</a>
+      {% for tab in nav %}
+        <a href="{{ tab.url }}{% if district %}?district={{ district.pk }}{% endif %}"{% if tab.key == page %} aria-current="page"{% endif %}>{{ tab.label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main class="frame page-{{ page }}">
+    <div class="intro">
+      <p class="eyebrow">2025 Punjab Floods{% if district %} · {{ district.name }}{% endif %}</p>
+      <h1>{{ heading }}</h1>
+      {% if page == 'flood' %}<p>Reference-assisted flood reconstruction and disaster response planning for the 2025 Punjab floods.</p>{% endif %}
+      {% if page == 'population' %}<p>Residential exposure, terrain-derived flood severity, and modeled road access.</p>{% endif %}
+      {% if page == 'relief' %}<p>Estimate supplies and allocate assumed resources to priority relief zones.</p>{% endif %}
+      {% if page == 'routes' %}<p>Compare road approaches and calculate a fleet dispatch plan.</p>{% endif %}
+      {% if page == 'validation' %}<p>Evidence, evaluation, and limitations of the Integrated Flood Assessment.</p>{% endif %}
+    </div>
+    {% if problem %}
+      <section class="panel notice" role="alert"><h2>{{ problem }}</h2><a href="{{ current_url }}{% if district %}?district={{ district.pk }}{% endif %}">Reset this page</a></section>
+    {% elif page == 'flood' %}
+      {% include 'dispatch/integrated_flood.html' %}
+    {% elif page == 'population' %}
+      {% include 'dispatch/integrated_population.html' %}
+    {% elif page == 'relief' %}
+      {% include 'dispatch/integrated_relief.html' %}
+    {% elif page == 'routes' %}
+      {% include 'dispatch/integrated_routes.html' %}
+    {% else %}
+      {% include 'dispatch/integrated_validation.html' %}
+    {% endif %}
+    {% if assessment_version %}<footer>Integrated Flood Assessment · {{ assessment_version }}</footer>{% endif %}
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,34 @@
+[
+  {
+    "district": "Amritsar",
+    "grid_pixels": 66008229,
+    "grid_resolution_m": 10.0,
+    "unet_flood_pixels": 8649840,
+    "unet_full_grid_share": 0.13104184328290341,
+    "prithvi_flood_pixels": 30908126,
+    "prithvi_full_grid_share": 0.46824655756178524,
+    "shared_flood_pixels": 1250922,
+    "union_flood_pixels": 38307044,
+    "inter_model_iou": 0.032655143007119004,
+    "inter_model_dice": 0.06324501113125988,
+    "unet_nodata_value": 0.0,
+    "prithvi_nodata_value": 0.0,
+    "valid_data_note": "Both masks store nodata=0, the same value as non-flood; full-grid shares include all pixels and cannot isolate valid-data footprint from dry pixels."
+  },
+  {
+    "district": "Gurdaspur",
+    "grid_pixels": 74326752,
+    "grid_resolution_m": 10.0,
+    "unet_flood_pixels": 9158294,
+    "unet_full_grid_share": 0.12321665824977796,
+    "prithvi_flood_pixels": 4872962,
+    "prithvi_full_grid_share": 0.06556134727910619,
+    "shared_flood_pixels": 289744,
+    "union_flood_pixels": 13741512,
+    "inter_model_iou": 0.021085307060824166,
+    "inter_model_dice": 0.041299795257103145,
+    "unet_nodata_value": 0.0,
+    "prithvi_nodata_value": 0.0,
+    "valid_data_note": "Both masks store nodata=0, the same value as non-flood; full-grid shares include all pixels and cannot isolate valid-data footprint from dry pixels."
+  }
+]

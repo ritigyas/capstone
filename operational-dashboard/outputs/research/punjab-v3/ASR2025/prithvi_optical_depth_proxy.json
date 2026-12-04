@@ -1,0 +1,59 @@
+{
+  "method": "FwDET-style local WSE by SciPy Euclidean distance transform",
+  "equation": "D(p)=max(0,WSE(p)-Z(p))",
+  "wse": "nearest dry pixel immediately outside predicted flood extent",
+  "source_mask": "outputs\\research\\punjab-v3\\ASR2025\\prithvi_optical_depth_input.tif",
+  "source_dem": "outputs\\research\\punjab-v3\\ASR2025\\dem_aligned.tif",
+  "district": null,
+  "source_boundary": null,
+  "dem_crs": "EPSG:32643",
+  "pixel_size_m": [
+    30.0,
+    30.0
+  ],
+  "validity_assumption": "Legacy zero treated as dry inside the source raster.",
+  "source_valid_mask": null,
+  "flooded_pixels": 2051270,
+  "observed_dry_pixels": 792319,
+  "negative_depth_pixels_clipped": 1098167,
+  "zero_depth_pixels": 1098755,
+  "shoreline_support_p95_m": 778.8452991448302,
+  "shoreline_support_raster": "outputs\\research\\punjab-v3\\ASR2025\\prithvi_optical_depth_proxy_support_distance.tif",
+  "independently_validated": false,
+  "predicted_flood_area_km2": 1846.143,
+  "depth_m": {
+    "min": 0.0,
+    "mean": 0.26359421014785767,
+    "median": 0.0,
+    "max": 15.15960693359375,
+    "p90": 0.766326904296875,
+    "p95": 1.225304365158081,
+    "p99": 2.912297248840332
+  },
+  "severity_bands_m": {
+    "low_m_lt_0_3": [
+      0.0,
+      0.3
+    ],
+    "moderate_m_0_3_to_1": [
+      0.3,
+      1.0
+    ],
+    "high_m_1_to_2": [
+      1.0,
+      2.0
+    ],
+    "critical_m_gt_2": [
+      2.0,
+      null
+    ]
+  },
+  "severity_pixel_counts": {
+    "low_m_lt_0_3": 1563908,
+    "moderate_m_0_3_to_1": 345618,
+    "high_m_1_to_2": 97705,
+    "critical_m_gt_2": 44039
+  },
+  "depth_raster": "outputs\\research\\punjab-v3\\ASR2025\\prithvi_optical_depth_proxy.tif",
+  "severity_raster": "outputs\\research\\punjab-v3\\ASR2025\\prithvi_optical_depth_proxy_severity.tif"
+}

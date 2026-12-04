@@ -1,0 +1,81 @@
+{
+  "evaluation": "90 shared Sen1Floods11 test chips; identical 224x224 deterministic center crop and valid label pixels; pixel-pooled confusion metrics; no test-time training or threshold tuning.",
+  "checkpoint_paths": {
+    "unet": "outputs\\unet_logs\\best_model.pth",
+    "prithvi": "outputs\\prithvi_logs\\best_model.pth"
+  },
+  "test_split": "data\\splits\\flood_test_data.csv",
+  "chips": 90,
+  "valid_pixels_per_model": 4026882,
+  "labelled_flood_pixels": 537476,
+  "unet_224": {
+    "TN": 3405986,
+    "FP": 83420,
+    "FN": 117602,
+    "TP": 419874,
+    "flood_iou": 0.6762388548162656,
+    "flood_f1": 0.8068526187342063,
+    "flood_precision": 0.8342519481654858,
+    "flood_recall": 0.7811958115339104,
+    "specificity": 0.9760933522782961,
+    "mean_iou": 0.8102539499819668,
+    "overall_accuracy": 0.95007998744438
+  },
+  "prithvi_224": {
+    "TN": 3390735,
+    "FP": 98671,
+    "FN": 57076,
+    "TP": 480400,
+    "flood_iou": 0.7551713676241497,
+    "flood_f1": 0.8605101263090581,
+    "flood_precision": 0.8296046598776315,
+    "flood_recall": 0.8938073513980159,
+    "specificity": 0.9717226943496974,
+    "mean_iou": 0.8556277266026487,
+    "overall_accuracy": 0.9613231775850397
+  },
+  "unet_configured_384_crop_sensitivity": {
+    "valid_pixels": 11649524,
+    "flood_iou": 0.6499848364143326,
+    "flood_f1": 0.7878676483195424,
+    "flood_precision": 0.8040840524708489,
+    "flood_recall": 0.7722924037859725,
+    "mean_iou": 0.7955367014419003,
+    "overall_accuracy": 0.946897916172369
+  },
+  "prithvi_reproduced_saved_metrics": true,
+  "chip_bootstrap_95pct_ci": {
+    "mean_flood_iou_unet": {
+      "estimate": 0.2864116666152891,
+      "lower_95": 0.2185507525074089,
+      "upper_95": 0.3561051512797429
+    },
+    "mean_flood_iou_prithvi": {
+      "estimate": 0.271799047289932,
+      "lower_95": 0.20439339843544851,
+      "upper_95": 0.3411106488669776
+    },
+    "mean_flood_f1_unet": {
+      "estimate": 0.35115923514718683,
+      "lower_95": 0.27417551175794397,
+      "upper_95": 0.4286118554745403
+    },
+    "mean_flood_f1_prithvi": {
+      "estimate": 0.3327049144072945,
+      "lower_95": 0.2563524740827921,
+      "upper_95": 0.410952682549894
+    },
+    "prithvi_minus_unet_mean_flood_iou": {
+      "estimate": -0.014612619325357092,
+      "lower_95": -0.04633292231926003,
+      "upper_95": 0.01864688710586314
+    },
+    "prithvi_minus_unet_mean_flood_f1": {
+      "estimate": -0.018454320739892314,
+      "lower_95": -0.05688997481097111,
+      "upper_95": 0.021292627929954427
+    },
+    "interval_method": "Paired percentile bootstrap over the 90 chips, 20,000 resamples, seed 42; chips are the resampling unit."
+  },
+  "scope_note": "The 224x224 matched-crop comparison uses the same test chips and spatial window. The U-Net's configured test crop is 384x384; its 384 result is separately reported as crop-size sensitivity. Punjab masks are external predictions without pixel-aligned reference labels."
+}

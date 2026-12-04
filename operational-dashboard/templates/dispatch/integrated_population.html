@@ -1,0 +1,61 @@
+<form class="toolbar" method="get">
+  <input type="hidden" name="district" value="{{ district.pk }}">
+  <label for="radius">Exposure threshold</label>
+  <select name="radius" id="radius">
+    {% for candidate in radii %}<option value="{{ candidate }}"{% if candidate == radius %} selected{% endif %}>{% if candidate %}Inside or within {{ candidate|floatformat:"0g" }} m{% else %}Inside flood footprint{% endif %}</option>{% endfor %}
+  </select>
+  <button type="submit">Update exposure</button>
+</form>
+<section class="kpis" aria-label="Exposure overview">
+  <article><span>Residents directly inside inundation</span><strong>{{ impact.direct|floatformat:"0g" }}</strong></article>
+  <article><span>Estimated Population Exposure</span><strong>{{ exposure|floatformat:"0g"|default:"Unavailable" }}</strong><small>Selected threshold</small></article>
+  <article><span>Official affected population</span><strong>{{ reported|floatformat:"0g"|default:"Unavailable" }}</strong></article>
+  <article><span>Residents near potentially isolated zones</span><strong>{{ isolated_population|floatformat:"0g"|default:"Unavailable" }}</strong></article>
+  <article><span>Potentially isolated relief zones</span><strong>{{ isolated_zones }}</strong></article>
+</section>
+<div class="two-up">
+  <section class="panel">
+    <h2>Modeled exposure and official reporting</h2>
+    {% for entry in comparison %}
+      <div class="bar-row"><span>{{ entry.label }}</span><strong>{{ entry.value|floatformat:"0g"|default:"Unavailable" }}</strong></div>
+      <div class="bar" aria-hidden="true"><i style="width:{{ entry.width|floatformat:'2u' }}%"></i></div>
+    {% endfor %}
+    <p><b>Relative Difference from Official Count</b> {% if relative is not None %}{{ relative|floatformat:1 }}%{% else %}Unavailable{% endif %}</p>
+    <p class="muted">The bulletin reports cumulative impact. Residential exposure measures where people live relative to mapped flooding.</p>
+  </section>
+  <section class="panel">
+    <h2>Cumulative exposure by distance</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Threshold</th><th scope="col">Newly included</th><th scope="col">Cumulative</th></tr></thead>
+      <tbody>{% for band in bands %}<tr{% if band.radius_m == radius %} class="selected-row"{% endif %}>
+        <th scope="row">{% if band.radius_m %}Within {{ band.radius_m|floatformat:"0g" }} m{% else %}Inside footprint{% endif %}</th>
+        <td>{{ band.exclusive|floatformat:"0g" }}</td><td>{{ band.cumulative|floatformat:"0g" }}<div class="bar compact" aria-hidden="true"><i style="width:{{ band.width|floatformat:'2u' }}%"></i></div></td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+</div>
+<section class="panel section">
+  <h2>Flood severity</h2>
+  <p class="muted">Depths are terrain-derived estimates. Cells without enough elevation support remain unknown.</p>
+  <dl class="inline-stats">
+    <div><dt>Mean</dt><dd>{% if depth.mean is not None %}{{ depth.mean|floatformat:2 }} m{% else %}Unknown{% endif %}</dd></div>
+    <div><dt>Median</dt><dd>{% if depth.median is not None %}{{ depth.median|floatformat:2 }} m{% else %}Unknown{% endif %}</dd></div>
+    <div><dt>95th percentile</dt><dd>{% if depth.p95 is not None %}{{ depth.p95|floatformat:2 }} m{% else %}Unknown{% endif %}</dd></div>
+  </dl>
+  {% if severity %}
+  <div class="severity-strip" aria-hidden="true">{% for item in severity %}<i style="flex:{{ item.share|floatformat:'4u' }};background:{{ item.color }}"></i>{% endfor %}</div>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Class</th><th scope="col">Estimated depth</th><th scope="col">Flooded area</th><th scope="col">Share</th></tr></thead>
+    <tbody>{% for item in severity %}<tr><th scope="row"><i class="swatch" style="background:{{ item.color }}"></i>{{ item.name }}</th><td>{{ item.range }}</td><td>{{ item.area|floatformat:2 }} km²</td><td>{{ item.share|floatformat:1 }}%</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p>Severity distribution is unavailable for this release.</p>{% endif %}
+</section>
+<section class="panel section">
+  <h2>Settlement analysis</h2>
+  <p class="muted">Mapped points use approximate proximity to allocate flood exposure. Settlement boundaries support polygon-based analysis where available.</p>
+  {% if settlements %}
+    <details><summary>View {{ settlements|length }} settlement records</summary>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Settlement</th><th scope="col">Estimated nearby exposure</th><th scope="col">Flood relation</th><th scope="col">Road accessibility</th><th scope="col">Relief priority</th></tr></thead>
+      <tbody>{% for row in settlements %}<tr><th scope="row">{{ row.name }} <small>{{ row.method }}</small></th><td>{{ row.estimated_direct_residents|floatformat:"0g" }}</td><td>{{ row.relation }}</td><td>{{ row.road_label }}</td><td>{{ row.priority|default:"Unassigned"|capfirst }}</td></tr>{% endfor %}</tbody>
+    </table></div></details>
+  {% else %}<p>Settlement records are unavailable.</p>{% endif %}
+</section>
+

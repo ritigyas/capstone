@@ -1,0 +1,176 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page == "comparison" %}Model comparison{% elif page == "accuracy" %}Model accuracy{% else %}Reference sources{% endif %} | Precision Relief</title>
+  <link rel="stylesheet" href="{% static 'dispatch/command_dashboard.css' %}?v=10">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">PR</div>
+    <div class="brand"><strong>Precision Relief</strong><span>Punjab floods, 2025</span></div>
+  </header>
+  <main class="page-shell report-shell">
+    {% include "dispatch/report_nav.html" %}
+    <section class="intro-row report-intro">
+      <div>
+        {% if page == "comparison" %}
+          <h1>Model comparison</h1>
+          <p class="subhead">See how the model estimates compare with the numbers published by the district.</p>
+        {% elif page == "accuracy" %}
+          <h1>Model accuracy</h1>
+          <p class="subhead">See how well each model found flooding on satellite images with known flood labels.</p>
+        {% else %}
+          <h1>Reference sources</h1>
+          <p class="subhead">Find the published counts and satellite maps used in the comparison.</p>
+        {% endif %}
+      </div>
+      {% if district %}
+        <form class="controls report-controls" method="get" id="report-filters">
+          <label for="report-district">District</label>
+          <select id="report-district" name="district">
+            {% for choice in districts %}<option value="{{ choice.id }}"{% if choice.id == district.id %} selected{% endif %}>{{ choice.name }}</option>{% endfor %}
+          </select>
+          {% if page == "comparison" and benchmarks %}
+          <label for="report-date">Bulletin date</label>
+          <select id="report-date" name="date">
+            {% for item in benchmarks %}<option value="{{ item.date }}"{% if item.date == benchmark.date %} selected{% endif %}>{{ item.date }}</option>{% endfor %}
+          </select>
+          {% endif %}
+          {% if page == "comparison" %}<input type="hidden" name="distance" value="{{ distance }}">{% endif %}
+          <button class="button button-primary" type="submit">Apply</button>
+        </form>
+      {% endif %}
+    </section>
+
+    {% if not district %}
+      <p class="panel">No Punjab case studies are loaded.</p>
+    {% elif page == "comparison" %}
+      <section class="panel reference-panel">
+        <h2>Reported impact and model estimates</h2>
+        {% if benchmark %}
+          <p class="report-benchmark"><strong>{{ reported }}</strong> people reported affected in {{ district.name }} through {{ benchmark.date }}.</p>
+        {% endif %}
+        <div class="table-scroll">
+          <table aria-label="Reported impact and model estimates">
+            <thead><tr><th scope="col">Assessment</th><th scope="col">Residents in or near flooding<br><small>Inside the footprint or within 500 m</small></th><th scope="col">Difference from report</th></tr></thead>
+            <tbody>
+              {% for row in rows %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.estimated }}</td><td>{{ row.gap }}</td></tr>
+              {% empty %}<tr><td colspan="3">No model estimates are available for this district.</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p>The distance estimate counts each resident once. Relief reports count people affected across the district over several weeks. The difference shows how the two counts compare.</p>
+        {% if benchmark %}<p class="muted"><a href="{{ benchmark.url }}" target="_blank" rel="noopener">{{ benchmark.source }}</a></p>{% endif %}
+        {% if rows %}
+          <details>
+            <summary>Archived depth check for residents inside the footprint</summary>
+            <div class="table-scroll"><table aria-label="Estimates at a minimum depth of 30 cm">
+              <thead><tr><th scope="col">Model</th><th scope="col">Estimated residents</th><th scope="col">Difference from report</th></tr></thead>
+              <tbody>{% for row in rows %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.screened }}</td><td>{{ row.screened_gap }}</td></tr>{% endfor %}</tbody>
+            </table></div>
+            <p class="muted">This check shows how much the estimates change when we leave out shallower modeled water.</p>
+          </details>
+        {% endif %}
+      </section>
+      {% if has_assessment %}
+        <section class="panel reference-panel" id="event-assessment">
+          <h2>Archived NRSC snapshot comparison</h2>
+          <p>This earlier assessment uses a different set of NRSC maps. The reference-assisted row above uses the cumulative dashboard footprint.</p>
+          <div class="table-scroll"><table aria-label="Residents near satellite-mapped water">
+            <thead><tr><th scope="col">Area counted</th><th scope="col">Estimated residents</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Inside water mapped by NRSC</th><td>{{ direct }}</td></tr>
+              <tr><th scope="row">Inside NRSC water plus nearby model predictions</th><td>{{ assisted }}</td></tr>
+              <tr><th scope="row">Inside or within {{ distance }} m of NRSC water</th><td>{{ nearby }}</td></tr>
+            </tbody>
+          </table></div>
+          <p>Living near flooded water may mean disrupted roads or services. The distance estimate includes residents in the mapped flood area.</p>
+          <form class="controls report-controls" method="get">
+            <input type="hidden" name="district" value="{{ district.id }}">
+            {% if benchmark %}<input type="hidden" name="date" value="{{ benchmark.date }}">{% endif %}
+            <label for="report-distance">Distance from water</label>
+            <select id="report-distance" name="distance">
+              <option value="100"{% if distance == "100" %} selected{% endif %}>100 m</option>
+              <option value="250"{% if distance == "250" %} selected{% endif %}>250 m</option>
+              <option value="500"{% if distance == "500" %} selected{% endif %}>500 m</option>
+            </select>
+            <button class="button button-quiet" type="submit">Update distance</button>
+          </form>
+        </section>
+      {% endif %}
+    {% elif page == "accuracy" %}
+      <section class="panel reference-panel">
+        <h2>How well did the models find flooding?</h2>
+        {% if held_out_chips %}<p>We checked both models on {{ held_out_chips }} labeled satellite images that were kept aside for testing. These scores apply to that test set.</p>{% endif %}
+        <div class="table-scroll"><table aria-label="Flood model accuracy on labeled images">
+          <thead><tr><th scope="col">Model</th><th scope="col">Flood area overlap</th><th scope="col">Actual flooding found</th><th scope="col">Correct flood predictions</th></tr></thead>
+          <tbody>
+            {% for row in accuracy_rows %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.iou }}</td><td>{{ row.recall }}</td><td>{{ row.precision }}</td></tr>
+            {% empty %}<tr><td colspan="4">No labeled test scores are available.</td></tr>{% endfor %}
+          </tbody>
+        </table></div>
+        <p>Overlap measures how closely the predicted flood area matches the labeled flood area. Higher overlap means the shapes agree more closely.</p>
+        {% if accuracy_rows %}
+          <details>
+            <summary>See what changed after threshold tuning</summary>
+            <p>The threshold is how confident the model must be before it labels a spot as flooded. Raising it can reduce false flood alerts and miss some real flooding.</p>
+            <div class="table-scroll"><table aria-label="Model threshold changes">
+              <thead><tr><th scope="col">Model</th><th scope="col">Selected threshold</th><th scope="col">Overlap before → after</th><th scope="col">False flood pixels before → after</th><th scope="col">Flood F1</th></tr></thead>
+              <tbody>{% for row in accuracy_rows %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.threshold }}</td><td>{{ row.baseline_iou }} → {{ row.iou }}</td><td>{{ row.baseline_false_positives }} → {{ row.false_positives }}</td><td>{{ row.f1 }}</td></tr>{% endfor %}</tbody>
+            </table></div>
+            <p class="muted">F1 balances how much real flooding the model finds with how often its flood predictions are correct.</p>
+          </details>
+        {% endif %}
+      </section>
+      {% if inference_smoke %}
+      <section class="panel reference-panel">
+        <h2>Checkpoint rerun</h2>
+        <details><summary>Single training image · execution check</summary>
+          <p>Both checkpoints ran on a labeled training image. This checks the inference pipeline. Use the held-out results above to assess model performance.</p>
+          <div class="table-scroll"><table><thead><tr><th>Model</th><th>Threshold</th><th>Flood area overlap</th></tr></thead>
+          <tbody>{% for row in inference_smoke %}<tr><td>{{ row.model }}</td><td>{{ row.threshold }}</td><td>{{ row.iou }}</td></tr>{% endfor %}</tbody></table></div>
+        </details>
+      </section>
+      {% endif %}
+      <section class="panel reference-panel">
+        <h2>What we can check in {{ district.name }}</h2>
+        {% if rows %}<details><summary>Residents in or near flooding</summary>
+          <p>Inside the footprint or within 500 m. Differences use the selected district bulletin.</p>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Assessment</th><th scope="col">Residents</th><th scope="col">Difference from report</th></tr></thead>
+          <tbody>{% for row in rows %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.estimated }}</td><td>{{ row.gap }}</td></tr>{% endfor %}</tbody></table></div>
+        </details>{% endif %}
+        {% if agreement %}<p>The two original model maps overlap on {{ agreement }} of the area that either model marked as flooded. This tells us how much the model maps agree with each other.</p>{% endif %}
+        <p>For a full accuracy score in Punjab, we would need flood and dry-area labels from the same date as the model imagery. The satellite map below lets us check overlap with the flooding NRSC mapped.</p>
+        {% if satellite_rows %}
+          <details>
+            <summary>View the {{ satellite_date }} NRSC satellite-map check</summary>
+            <div class="table-scroll"><table aria-label="Overlap with the NRSC satellite map">
+              <thead><tr><th scope="col">Map used</th><th scope="col">Share of NRSC water found</th><th scope="col">Flood area overlap</th></tr></thead>
+              <tbody>{% for row in satellite_rows %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.captured }}</td><td>{{ row.overlap }}</td></tr>{% endfor %}</tbody>
+            </table></div>
+            <p class="muted">The earlier-map comparison uses only NRSC snapshots before the check date. Satellite coverage may leave some areas unobserved.</p>
+          </details>
+        {% endif %}
+      </section>
+    {% else %}
+      <section class="panel reference-panel">
+        <h2>Published figures and maps for {{ district.name }}</h2>
+        <p>Each row measures a specific thing. For example, people evacuated are the people moved to safety. People affected includes a wider group.</p>
+        <div class="table-scroll"><table aria-label="Published reference sources">
+          <thead><tr><th scope="col">Area</th><th scope="col">Date</th><th scope="col">What was reported</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {% for row in references %}
+              <tr><td>{% if row.district_code == "PUNJAB" %}Punjab statewide{% else %}{{ district.name }}{% endif %}</td><td>{{ row.as_of }}</td><th scope="row">{{ row.metric }}</th><td>{{ row.qualifier }} {{ row.display }} {{ row.unit }}</td><td><a href="{{ row.url }}" target="_blank" rel="noopener">{{ row.headline }}</a><br><small>{{ row.source }}</small></td></tr>
+            {% empty %}<tr><td colspan="5">No references are available for this district.</td></tr>{% endfor %}
+          </tbody>
+        </table></div>
+        {% if nrsc_source %}<p><a href="{{ nrsc_source }}" target="_blank" rel="noopener">NRSC satellite flood archive</a></p>{% endif %}
+      </section>
+    {% endif %}
+    {% if district %}<footer><a href="{% if page == 'accuracy' %}{% url 'model-accuracy-api' district.id %}{% else %}{% url 'model-comparison-api' district.id %}{% endif %}">Open JSON API</a></footer>{% endif %}
+  </main>
+</body>
+</html>

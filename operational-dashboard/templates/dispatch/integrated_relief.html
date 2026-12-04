@@ -1,0 +1,52 @@
+<div class="planning-layout">
+  <section class="panel">
+    <h2>Planning assumptions</h2>
+    <form method="get">
+      <input type="hidden" name="district" value="{{ district.pk }}">
+      <label>Population basis
+        <select name="basis">
+          <option value="official"{% if basis == 'official' %} selected{% endif %}>Official affected population</option>
+          <option value="broader"{% if basis == 'broader' %} selected{% endif %}>Estimated exposure within 500 m</option>
+          <option value="direct"{% if basis == 'direct' %} selected{% endif %}>Residents inside the footprint</option>
+        </select>
+      </label>
+      <div class="form-grid">
+        {% for field in fields %}<label>{{ field.label }} <input type="number" required name="{{ field.key }}" value="{{ field.value|floatformat:'-2u' }}" min="{{ field.min|floatformat:'-2u' }}" max="{{ field.max|floatformat:'-2u' }}" step="{{ field.step|floatformat:'-2u' }}"></label>{% endfor %}
+      </div>
+      <details><summary>Depot stock per site</summary>
+        <div class="form-grid">{% for field in stock_fields %}<label>{{ field.label }} <input type="number" required min="0" max="10000000" step="1" name="{{ field.key }}" value="{{ field.value|floatformat:'0u' }}"></label>{% endfor %}</div>
+      </details>
+      <button type="submit">Recalculate plan</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Resource requirements</h2>
+    <dl class="inline-stats plan-stats">
+      <div><dt>People requiring assistance</dt><dd>{{ plan.beneficiaries|floatformat:"0g" }}</dd></div>
+      <div><dt>Daily water demand</dt><dd>{{ daily_water|floatformat:"0g" }} L</dd></div>
+      <div><dt>Water over {{ plan.days }} day{{ plan.days|pluralize }}</dt><dd>{{ water|floatformat:"0g" }} L</dd></div>
+      <div><dt>Food requirement</dt><dd>{{ plan.commodities.food_rations|floatformat:"0g" }} rations</dd></div>
+      <div><dt>Truck-load equivalents</dt><dd>{{ load_equivalents|floatformat:"0g" }}</dd></div>
+      <div><dt>Dispatched truck capacity used</dt><dd>{% if utilization is not None %}{{ utilization|floatformat:1 }}%{% else %}No trucks assigned{% endif %}</dd></div>
+    </dl>
+    <p class="muted">{{ plan.spatial_allocation }}</p>
+    <p class="muted">Fleet and depot stocks are scenario assumptions.</p>
+    <a class="button" href="{{ fleet_url }}">View fleet dispatch plan</a>
+  </section>
+</div>
+<section class="panel section">
+  <h2>Stock and shortfall</h2>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Commodity</th><th scope="col">Unit</th><th scope="col">Required</th><th scope="col">Available stock</th><th scope="col">Stock shortfall</th><th scope="col">Assigned</th><th scope="col">Unassigned</th></tr></thead>
+    <tbody>{% for item in stock_rows %}<tr><th scope="row">{{ item.label }}</th><td>{{ item.unit }}</td><td>{{ item.required|floatformat:"0g" }}</td><td>{{ item.stock|floatformat:"0g" }}</td><td>{{ item.stock_shortfall|floatformat:"0g" }}</td><td>{{ item.assigned|floatformat:"0g" }}</td><td>{{ item.unassigned|floatformat:"0g" }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<section class="panel section">
+  <h2>Priority-wise relief allocation</h2>
+  <p class="muted">The estimated exposure column uses the 500 m residential screen. Planning beneficiaries use the selected population basis.</p>
+  <details><summary>View {{ zone_rows|length }} zone allocations</summary>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Relief zone</th><th scope="col">Priority</th><th scope="col">Estimated exposure</th><th scope="col">Planning beneficiaries</th><th scope="col">Water required</th><th scope="col">Water assigned</th><th scope="col">Accessibility</th><th scope="col">Allocation</th></tr></thead>
+      <tbody>{% for row in zone_rows %}<tr><th scope="row">Relief zone {{ row.id }}<details><summary>Other supplies</summary><ul>{% for item in row.other_resources %}<li>{{ item.label }} · {{ item.assigned|floatformat:"0g" }} of {{ item.required|floatformat:"0g" }} {{ item.unit }} assigned</li>{% endfor %}</ul></details></th><td><span class="priority {{ row.priority }}">{{ row.priority|capfirst }}</span></td><td>{{ row.residents|floatformat:"0g"|default:"Unknown" }}</td><td>{{ row.beneficiaries|floatformat:"0g" }}</td><td>{{ row.water|floatformat:"0g" }} L</td><td>{{ row.assigned|floatformat:"0g" }} L</td><td>{{ row.access }}</td><td>{{ row.status }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+</section>
+

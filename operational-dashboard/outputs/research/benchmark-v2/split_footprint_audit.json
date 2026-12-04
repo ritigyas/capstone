@@ -1,0 +1,23 @@
+{
+  "crop_px": 224,
+  "spatial_support": "transformed crop bounding boxes; event or source-scene independence not established",
+  "split_sizes": {
+    "train": 252,
+    "valid": 89,
+    "test": 90
+  },
+  "comparisons": {
+    "train_valid": {
+      "duplicate_ids": [],
+      "overlapping_crop_box_pairs": []
+    },
+    "train_test": {
+      "duplicate_ids": [],
+      "overlapping_crop_box_pairs": []
+    },
+    "valid_test": {
+      "duplicate_ids": [],
+      "overlapping_crop_box_pairs": []
+    }
+  }
+}

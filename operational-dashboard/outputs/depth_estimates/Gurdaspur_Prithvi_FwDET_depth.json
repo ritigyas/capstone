@@ -1,0 +1,52 @@
+{
+  "method": "FwDET-style local WSE by SciPy Euclidean distance transform",
+  "equation": "D(p)=max(0,WSE(p)-Z(p))",
+  "wse": "nearest dry pixel immediately outside predicted flood extent",
+  "source_mask": "C:\\Users\\ritig\\Desktop\\capstone\\punjab_results\\01_Raw_Prediction_GeoTIFF\\Gurdaspur_Prithvi_S2_prediction.tif",
+  "source_dem": "data\\dem\\copernicus_glo30_utm44n_30m.tif",
+  "district": "Gurdaspur",
+  "source_boundary": "data\\dem\\punjab_districts.geojson",
+  "dem_crs": "EPSG:32644",
+  "pixel_size_m": [
+    30.0,
+    30.0
+  ],
+  "validity_assumption": "All prediction-mask pixels treated as observed; zero treated as dry. Source mask encodes nodata and dry as the same value.",
+  "flooded_pixels": 150472,
+  "predicted_flood_area_km2": 135.4248,
+  "depth_m": {
+    "min": 0.0,
+    "mean": 0.24954232573509216,
+    "median": 0.0,
+    "max": 8.212417602539062,
+    "p90": 0.7604309320449829,
+    "p95": 1.2043983936309814,
+    "p99": 2.682523012161255
+  },
+  "severity_bands_m": {
+    "low_m_lt_0_3": [
+      0.0,
+      0.3
+    ],
+    "moderate_m_0_3_to_1": [
+      0.3,
+      1.0
+    ],
+    "high_m_1_to_2": [
+      1.0,
+      2.0
+    ],
+    "critical_m_gt_2": [
+      2.0,
+      null
+    ]
+  },
+  "severity_pixel_counts": {
+    "low_m_lt_0_3": 116750,
+    "moderate_m_0_3_to_1": 23694,
+    "high_m_1_to_2": 6696,
+    "critical_m_gt_2": 3332
+  },
+  "depth_raster": "outputs\\depth_estimates\\Gurdaspur_Prithvi_FwDET_depth.tif",
+  "severity_raster": "outputs\\depth_estimates\\Gurdaspur_Prithvi_FwDET_depth_severity.tif"
+}

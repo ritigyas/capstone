@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="360" viewBox="0 0 980 360" role="img" aria-labelledby="title desc">
+  <title id="title">Persisted synthetic dispatch-run metrics</title>
+  <desc id="desc">The stored routed run pruned 12 edges, counted one islanded node, assigned one of five active candidate clusters, and saved one 13.2 kilometer route with 26.4 minutes modeled travel time.</desc>
+  <rect width="980" height="360" fill="#f8fafc"/>
+  <text x="44" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Dispatch run 1 — persisted synthetic result</text>
+  <text x="44" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Status: routed · completed 2 August 2026 · pre-dates the October evaluation window</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="44" y="112" width="206" height="112" rx="14" fill="#fff" stroke="#cbd5e1"/><text x="64" y="146" font-size="13" fill="#64748b">FLOOD-PRUNED EDGES</text><text x="64" y="190" font-size="34" font-weight="700" fill="#dc2626">12</text>
+    <rect x="270" y="112" width="206" height="112" rx="14" fill="#fff" stroke="#cbd5e1"/><text x="290" y="146" font-size="13" fill="#64748b">ISLANDED NODES</text><text x="290" y="190" font-size="34" font-weight="700" fill="#b45309">1</text>
+    <rect x="496" y="112" width="206" height="112" rx="14" fill="#fff" stroke="#cbd5e1"/><text x="516" y="146" font-size="13" fill="#64748b">ACTIVE CANDIDATES ASSIGNED</text><text x="516" y="190" font-size="34" font-weight="700" fill="#15803d">1 / 5</text>
+    <rect x="722" y="112" width="214" height="112" rx="14" fill="#fff" stroke="#cbd5e1"/><text x="742" y="146" font-size="13" fill="#64748b">UNASSIGNED</text><text x="742" y="190" font-size="34" font-weight="700" fill="#b45309">4</text>
+    <rect x="44" y="244" width="436" height="76" rx="12" fill="#eff6ff" stroke="#93c5fd"/><text x="64" y="274" font-size="13" fill="#1e40af">SAVED ROUTE DISTANCE</text><text x="64" y="303" font-size="23" font-weight="700" fill="#1d4ed8">13.2 km</text>
+    <rect x="500" y="244" width="436" height="76" rx="12" fill="#eff6ff" stroke="#93c5fd"/><text x="520" y="274" font-size="13" fill="#1e40af">MODELED TIME TO SINGLE STOP</text><text x="520" y="303" font-size="23" font-weight="700" fill="#1d4ed8">26.4 min</text>
+  </g>
+  <text x="44" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Model outputs from seeded data; time is not measured field travel time. See README limitations before interpreting.</text>
+</svg>

@@ -1,0 +1,31 @@
+{
+  "TN": 3390735,
+  "FP": 98671,
+  "FN": 57076,
+  "TP": 480400,
+  "valid_pixels": 4026882,
+  "flood_iou": 0.7551713676241497,
+  "flood_f1": 0.8605101263090581,
+  "flood_precision": 0.8296046598776315,
+  "flood_recall": 0.8938073513980159,
+  "non_flood_iou": 0.9560840855811478,
+  "mean_iou": 0.8556277266026487,
+  "overall_accuracy": 0.9613231775850397,
+  "specificity": 0.9717226943496974,
+  "model": "Prithvi-based Sentinel-2 six-band model",
+  "checkpoint": "outputs\\prithvi_logs\\best_model.pth",
+  "split": "data\\splits\\flood_test_data.csv",
+  "chips_evaluated": 90,
+  "center_crop_pixels": 224,
+  "evaluation": "Pixel-pooled confusion counts over valid label pixels; deterministic 224 x 224 centre crop; no model updates.",
+  "confusion_matrix_rows_reference_columns_prediction": [
+    [
+      3390735,
+      98671
+    ],
+    [
+      57076,
+      480400
+    ]
+  ]
+}

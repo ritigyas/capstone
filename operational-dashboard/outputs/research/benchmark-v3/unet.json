@@ -1,0 +1,47 @@
+{
+  "model": "unet",
+  "checkpoint": "outputs\\unet_logs\\best_model.pth",
+  "checkpoint_sha256": "1025ca0465d9c9a8daff2b0a67a44c3164c6356ace0f82856e9c4c49553d46e5",
+  "crop_px": 224,
+  "validation_chips": 89,
+  "test_chips": 90,
+  "baseline_threshold": 0.5,
+  "selected_threshold": 0.5,
+  "validation_baseline_iou": 0.6047604317774554,
+  "validation_selected_iou": 0.6047604317774554,
+  "test_baseline": {
+    "TN": 3405986,
+    "FP": 83420,
+    "FN": 117602,
+    "TP": 419874,
+    "valid_pixels": 4026882,
+    "flood_iou": 0.6762388548162656,
+    "flood_f1": 0.8068526187342063,
+    "flood_precision": 0.8342519481654858,
+    "flood_recall": 0.7811958115339104,
+    "non_flood_iou": 0.9442690451476681,
+    "mean_iou": 0.8102539499819668,
+    "overall_accuracy": 0.95007998744438,
+    "specificity": 0.9760933522782961
+  },
+  "test_selected": {
+    "TN": 3405986,
+    "FP": 83420,
+    "FN": 117602,
+    "TP": 419874,
+    "valid_pixels": 4026882,
+    "flood_iou": 0.6762388548162656,
+    "flood_f1": 0.8068526187342063,
+    "flood_precision": 0.8342519481654858,
+    "flood_recall": 0.7811958115339104,
+    "non_flood_iou": 0.9442690451476681,
+    "mean_iou": 0.8102539499819668,
+    "overall_accuracy": 0.95007998744438,
+    "specificity": 0.9760933522782961
+  },
+  "test_reliability": {
+    "brier": 0.06728660882698509,
+    "ece_20_bins": 0.15803414091077486,
+    "valid_pixels": 4026882
+  }
+}

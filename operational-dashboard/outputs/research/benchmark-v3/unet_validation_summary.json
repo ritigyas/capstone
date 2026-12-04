@@ -1,0 +1,7 @@
+{
+  "validation_chips": 89,
+  "selected_threshold": 0.5,
+  "brier": 0.07018603694693196,
+  "ece_20_bins": 0.1599736022463142,
+  "valid_pixels": 3906161
+}

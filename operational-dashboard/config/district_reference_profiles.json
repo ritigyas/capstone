@@ -1,0 +1,51 @@
+{
+  "reference_release": "outputs/research/punjab-v3",
+  "bulletin_csv": "data/punjab_2025_reference.csv",
+  "bulletin_date": "2025-09-19",
+  "population": {
+    "dataset": "JRC GHS-POP R2023A",
+    "epoch": 2025,
+    "resolution_m": 100,
+    "units": "residents per cell"
+  },
+  "relief": {
+    "support_fraction": 0.25,
+    "water_litres_per_person_day": 15,
+    "days": 1,
+    "standard": "https://spherestandards.org/handbook/"
+  },
+  "quality": {
+    "max_area_share": 0.5,
+    "max_population_share": 0.5,
+    "max_invalid_overlap": 0.02,
+    "min_intermodel_iou": 0.05,
+    "min_reference_overlap": 0.1,
+    "max_zero_depth_share": 0.5,
+    "min_coverage": 0.8
+  },
+  "districts": {
+    "ASR2025": {
+      "area_km2": 2676.28,
+      "weights": {
+        "unet_sar": 0.75,
+        "prithvi_optical": 0.25
+      },
+      "experimental_radius_m": 180,
+      "terrain_rise_limit_m": 2
+    },
+    "GSP2025": {
+      "area_km2": 2601.7,
+      "weights": {
+        "unet_sar": 0.5,
+        "prithvi_optical": 0.5
+      },
+      "experimental_radius_m": 90,
+      "terrain_rise_limit_m": 2
+    }
+  },
+  "fusion": {
+    "min_support": 0.5,
+    "shoreline_limit_m": 250,
+    "show_zone_min_pixels": 9
+  }
+}

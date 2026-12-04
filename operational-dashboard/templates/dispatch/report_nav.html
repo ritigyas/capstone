@@ -1,0 +1,8 @@
+<nav class="report-nav" aria-label="Dashboard pages">
+  <a href="{% url 'command-dashboard-home' %}{% if district %}?district={{ district.pk }}{% endif %}">Flood Intelligence</a>
+  <a href="{% url 'population-impact' %}{% if district %}?district={{ district.pk }}{% endif %}">Population &amp; Risk</a>
+  <a href="{% url 'relief-demand' %}{% if district %}?district={{ district.pk }}{% endif %}">Relief Planning</a>
+  <a href="{% url 'route-optimization' %}{% if district %}?district={{ district.pk }}{% endif %}">Route Optimization</a>
+  <a href="{% url 'integrated-validation' %}{% if district %}?district={{ district.pk }}{% endif %}">Validation &amp; Sources</a>
+</nav>
+<p class="muted">Technical appendix · <a href="{% url 'model-references' %}{% if district %}?district={{ district.pk }}{% endif %}">Reference sources</a></p>

@@ -1,0 +1,690 @@
+{
+  "ASR2025": {
+    "grid": {
+      "crs": "EPSG:32643",
+      "transform": [
+        30.0,
+        0.0,
+        451350.0,
+        0.0,
+        -30.0,
+        3546570.0
+      ],
+      "shape": [
+        2119,
+        2901
+      ],
+      "pixel_area_km2": 0.0009
+    },
+    "benchmark_date": "2025-09-19",
+    "reported_affected": 136105,
+    "reference_check_date": "2025-09-04T06:00:00+05:30",
+    "positive_footprint_agreement": {
+      "unet_sar": {
+        "prediction_km2": 87.3423,
+        "reference_km2": 76.6683,
+        "intersection_km2": 6.2585999999999995,
+        "union_km2": 157.752,
+        "reference_water_recovered": 0.0816321739232512,
+        "positive_footprint_iou": 0.039673664993153814,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "prithvi_optical": {
+        "prediction_km2": 1846.143,
+        "reference_km2": 76.6683,
+        "intersection_km2": 65.8449,
+        "union_km2": 1856.9664,
+        "reference_water_recovered": 0.858828224963903,
+        "positive_footprint_iou": 0.03545831523930643,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "union": {
+        "prediction_km2": 1917.9765,
+        "reference_km2": 76.6683,
+        "intersection_km2": 67.7016,
+        "union_km2": 1926.9432,
+        "reference_water_recovered": 0.8830455351168606,
+        "positive_footprint_iou": 0.035134195963845746,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "intersection": {
+        "prediction_km2": 15.508799999999999,
+        "reference_km2": 76.6683,
+        "intersection_km2": 4.4018999999999995,
+        "union_km2": 87.7752,
+        "reference_water_recovered": 0.05741486377029359,
+        "positive_footprint_iou": 0.050149700598802395,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "earlier_nrsc": {
+        "prediction_km2": 52.613099999999996,
+        "reference_km2": 76.6683,
+        "intersection_km2": 35.9829,
+        "union_km2": 93.2985,
+        "reference_water_recovered": 0.46933217509713926,
+        "positive_footprint_iou": 0.3856750108522645,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "earlier_nrsc_assisted": {
+        "prediction_km2": 92.5533,
+        "reference_km2": 76.6683,
+        "intersection_km2": 48.108599999999996,
+        "union_km2": 121.113,
+        "reference_water_recovered": 0.6274901099933088,
+        "positive_footprint_iou": 0.39722077729062943,
+        "common_valid_km2": null,
+        "confusion": null
+      }
+    },
+    "rolling_nrsc_only_checks": {
+      "2025-08-31T18:00:00+05:30": {
+        "prediction_km2": 45.3735,
+        "reference_km2": 23.4432,
+        "intersection_km2": 16.203599999999998,
+        "union_km2": 52.613099999999996,
+        "reference_water_recovered": 0.6911855036855037,
+        "positive_footprint_iou": 0.30797653055987956,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-04T06:00:00+05:30": {
+        "prediction_km2": 52.613099999999996,
+        "reference_km2": 76.6683,
+        "intersection_km2": 35.9829,
+        "union_km2": 93.2985,
+        "reference_water_recovered": 0.46933217509713926,
+        "positive_footprint_iou": 0.3856750108522645,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-05T18:00:00+05:30": {
+        "prediction_km2": 93.2985,
+        "reference_km2": 32.358599999999996,
+        "intersection_km2": 31.1049,
+        "union_km2": 94.5522,
+        "reference_water_recovered": 0.961256049396451,
+        "positive_footprint_iou": 0.3289706638237926,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-07T18:00:00+05:30": {
+        "prediction_km2": 94.5522,
+        "reference_km2": 43.6545,
+        "intersection_km2": 38.7675,
+        "union_km2": 99.4392,
+        "reference_water_recovered": 0.8880527780641171,
+        "positive_footprint_iou": 0.38986134240822534,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-08T18:00:00+05:30": {
+        "prediction_km2": 99.4392,
+        "reference_km2": 10.1421,
+        "intersection_km2": 10.0836,
+        "union_km2": 99.4977,
+        "reference_water_recovered": 0.9942319637944804,
+        "positive_footprint_iou": 0.1013450562173799,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-12T06:00:00+05:30": {
+        "prediction_km2": 99.4977,
+        "reference_km2": 13.4901,
+        "intersection_km2": 13.2273,
+        "union_km2": 99.7605,
+        "reference_water_recovered": 0.9805190473013543,
+        "positive_footprint_iou": 0.13259055437773468,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-13T10:00:00+05:30": {
+        "prediction_km2": 99.7605,
+        "reference_km2": 0.3537,
+        "intersection_km2": 0.3429,
+        "union_km2": 99.7713,
+        "reference_water_recovered": 0.9694656488549618,
+        "positive_footprint_iou": 0.0034368600990465196,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-17T10:00:00+05:30": {
+        "prediction_km2": 99.7713,
+        "reference_km2": 0.5660999999999999,
+        "intersection_km2": 0.5589,
+        "union_km2": 99.7785,
+        "reference_water_recovered": 0.9872813990461049,
+        "positive_footprint_iou": 0.005601407116763632,
+        "common_valid_km2": null,
+        "confusion": null
+      }
+    },
+    "legacy_raster_extent": {
+      "unet_sar": {
+        "district_raster_extent_share": 0.9561846170815795,
+        "reference_water_inside_raster_extent_km2": 73.71809999999999,
+        "comparable_observation_coverage": null
+      },
+      "prithvi_optical": {
+        "district_raster_extent_share": 0.9561846170815795,
+        "reference_water_inside_raster_extent_km2": 73.71809999999999,
+        "comparable_observation_coverage": null
+      }
+    },
+    "exposure_people": {
+      "district_total": 2944447,
+      "nrsc_inundation": 6882,
+      "100": 29043,
+      "250": 68557,
+      "500": 113379,
+      "1000": 169284,
+      "unet_sar": 79806,
+      "prithvi_optical": 1989097
+    },
+    "legacy_dashboard_baseline": [
+      {
+        "model": "unet_sar",
+        "area_km2": 87.741,
+        "population": {
+          "dataset": "JRC GHS-POP R2023A, 2025 projection",
+          "source": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+          "cell_size_m": 100,
+          "people": 79257,
+          "screen_depth_m": 0.3,
+          "screened_people": 18422,
+          "screened_area_km2": 35.601,
+          "method": "Area-weighted residential exposure on the full model footprint using 10 m subcell sampling. The 0.30 m screen tests sensitivity to shallow modeled water."
+        }
+      },
+      {
+        "model": "prithvi_optical",
+        "area_km2": 1861.7715,
+        "population": {
+          "dataset": "JRC GHS-POP R2023A, 2025 projection",
+          "source": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+          "cell_size_m": 100,
+          "people": 1989471,
+          "screen_depth_m": 0.3,
+          "screened_people": 401318,
+          "screened_area_km2": 466.555,
+          "method": "Area-weighted residential exposure on the full model footprint using 10 m subcell sampling. The 0.30 m screen tests sensitivity to shallow modeled water."
+        }
+      }
+    ],
+    "depth_proxies": {
+      "unet_sar": {
+        "method": "FwDET-style local WSE by SciPy Euclidean distance transform",
+        "equation": "D(p)=max(0,WSE(p)-Z(p))",
+        "wse": "nearest dry pixel immediately outside predicted flood extent",
+        "source_mask": "outputs\\research\\punjab-v3\\ASR2025\\unet_sar_depth_input.tif",
+        "source_dem": "outputs\\research\\punjab-v3\\ASR2025\\dem_aligned.tif",
+        "district": null,
+        "source_boundary": null,
+        "dem_crs": "EPSG:32643",
+        "pixel_size_m": [
+          30.0,
+          30.0
+        ],
+        "validity_assumption": "Legacy zero treated as dry inside the source raster.",
+        "source_valid_mask": null,
+        "flooded_pixels": 97047,
+        "observed_dry_pixels": 2746542,
+        "negative_depth_pixels_clipped": 51236,
+        "zero_depth_pixels": 51769,
+        "shoreline_support_p95_m": 3030.0,
+        "shoreline_support_raster": "outputs\\research\\punjab-v3\\ASR2025\\unet_sar_depth_proxy_support_distance.tif",
+        "independently_validated": false,
+        "predicted_flood_area_km2": 87.3423,
+        "depth_m": {
+          "min": 0.0,
+          "mean": 1.0555695295333862,
+          "median": 0.0,
+          "max": 16.2264404296875,
+          "p90": 2.302481174468994,
+          "p95": 7.562891960144043,
+          "p99": 13.934965133666992
+        },
+        "severity_bands_m": {
+          "low_m_lt_0_3": [
+            0.0,
+            0.3
+          ],
+          "moderate_m_0_3_to_1": [
+            0.3,
+            1.0
+          ],
+          "high_m_1_to_2": [
+            1.0,
+            2.0
+          ],
+          "critical_m_gt_2": [
+            2.0,
+            null
+          ]
+        },
+        "severity_pixel_counts": {
+          "low_m_lt_0_3": 63581,
+          "moderate_m_0_3_to_1": 13987,
+          "high_m_1_to_2": 8340,
+          "critical_m_gt_2": 11139
+        },
+        "depth_raster": "outputs\\research\\punjab-v3\\ASR2025\\unet_sar_depth_proxy.tif",
+        "severity_raster": "outputs\\research\\punjab-v3\\ASR2025\\unet_sar_depth_proxy_severity.tif"
+      },
+      "prithvi_optical": {
+        "method": "FwDET-style local WSE by SciPy Euclidean distance transform",
+        "equation": "D(p)=max(0,WSE(p)-Z(p))",
+        "wse": "nearest dry pixel immediately outside predicted flood extent",
+        "source_mask": "outputs\\research\\punjab-v3\\ASR2025\\prithvi_optical_depth_input.tif",
+        "source_dem": "outputs\\research\\punjab-v3\\ASR2025\\dem_aligned.tif",
+        "district": null,
+        "source_boundary": null,
+        "dem_crs": "EPSG:32643",
+        "pixel_size_m": [
+          30.0,
+          30.0
+        ],
+        "validity_assumption": "Legacy zero treated as dry inside the source raster.",
+        "source_valid_mask": null,
+        "flooded_pixels": 2051270,
+        "observed_dry_pixels": 792319,
+        "negative_depth_pixels_clipped": 1098167,
+        "zero_depth_pixels": 1098755,
+        "shoreline_support_p95_m": 778.8452991448302,
+        "shoreline_support_raster": "outputs\\research\\punjab-v3\\ASR2025\\prithvi_optical_depth_proxy_support_distance.tif",
+        "independently_validated": false,
+        "predicted_flood_area_km2": 1846.143,
+        "depth_m": {
+          "min": 0.0,
+          "mean": 0.26359421014785767,
+          "median": 0.0,
+          "max": 15.15960693359375,
+          "p90": 0.766326904296875,
+          "p95": 1.225304365158081,
+          "p99": 2.912297248840332
+        },
+        "severity_bands_m": {
+          "low_m_lt_0_3": [
+            0.0,
+            0.3
+          ],
+          "moderate_m_0_3_to_1": [
+            0.3,
+            1.0
+          ],
+          "high_m_1_to_2": [
+            1.0,
+            2.0
+          ],
+          "critical_m_gt_2": [
+            2.0,
+            null
+          ]
+        },
+        "severity_pixel_counts": {
+          "low_m_lt_0_3": 1563908,
+          "moderate_m_0_3_to_1": 345618,
+          "high_m_1_to_2": 97705,
+          "critical_m_gt_2": 44039
+        },
+        "depth_raster": "outputs\\research\\punjab-v3\\ASR2025\\prithvi_optical_depth_proxy.tif",
+        "severity_raster": "outputs\\research\\punjab-v3\\ASR2025\\prithvi_optical_depth_proxy_severity.tif"
+      }
+    },
+    "temporal": {
+      "maximum_date": "2025-09-04T06:00:00+05:30",
+      "maximum_km2": 76.6683,
+      "cumulative_km2": 99.7785,
+      "repeated_km2": 63.3366,
+      "recession_km2": null
+    }
+  },
+  "GSP2025": {
+    "grid": {
+      "crs": "EPSG:32643",
+      "transform": [
+        30.0,
+        0.0,
+        489450.0,
+        0.0,
+        -30.0,
+        3564210.0
+      ],
+      "shape": [
+        2292,
+        2242
+      ],
+      "pixel_area_km2": 0.0009
+    },
+    "benchmark_date": "2025-09-19",
+    "reported_affected": 145000,
+    "reference_check_date": "2025-09-04T06:00:00+05:30",
+    "positive_footprint_agreement": {
+      "unet_sar": {
+        "prediction_km2": 149.9994,
+        "reference_km2": 64.2537,
+        "intersection_km2": 9.206999999999999,
+        "union_km2": 205.0461,
+        "reference_water_recovered": 0.14329135909683022,
+        "positive_footprint_iou": 0.04490209762585097,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "prithvi_optical": {
+        "prediction_km2": 134.2989,
+        "reference_km2": 64.2537,
+        "intersection_km2": 12.3993,
+        "union_km2": 186.1533,
+        "reference_water_recovered": 0.19297410110234897,
+        "positive_footprint_iou": 0.06660800533753632,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "union": {
+        "prediction_km2": 280.4814,
+        "reference_km2": 64.2537,
+        "intersection_km2": 18.5211,
+        "union_km2": 326.214,
+        "reference_water_recovered": 0.28824954827504096,
+        "positive_footprint_iou": 0.056775920101528446,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "intersection": {
+        "prediction_km2": 3.8169,
+        "reference_km2": 64.2537,
+        "intersection_km2": 3.0852,
+        "union_km2": 64.9854,
+        "reference_water_recovered": 0.04801591192413822,
+        "positive_footprint_iou": 0.04747527906268177,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "earlier_nrsc": {
+        "prediction_km2": 60.7095,
+        "reference_km2": 64.2537,
+        "intersection_km2": 36.5517,
+        "union_km2": 88.4115,
+        "reference_water_recovered": 0.5688652949168685,
+        "positive_footprint_iou": 0.41342698630834224,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "earlier_nrsc_assisted": {
+        "prediction_km2": 72.13589999999999,
+        "reference_km2": 64.2537,
+        "intersection_km2": 39.3399,
+        "union_km2": 97.0497,
+        "reference_water_recovered": 0.6122589049346575,
+        "positive_footprint_iou": 0.4053582854970185,
+        "common_valid_km2": null,
+        "confusion": null
+      }
+    },
+    "rolling_nrsc_only_checks": {
+      "2025-08-31T18:00:00+05:30": {
+        "prediction_km2": 59.829299999999996,
+        "reference_km2": 7.3053,
+        "intersection_km2": 6.4251,
+        "union_km2": 60.7095,
+        "reference_water_recovered": 0.8795121350252556,
+        "positive_footprint_iou": 0.10583351864205767,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-04T06:00:00+05:30": {
+        "prediction_km2": 60.7095,
+        "reference_km2": 64.2537,
+        "intersection_km2": 36.5517,
+        "union_km2": 88.4115,
+        "reference_water_recovered": 0.5688652949168685,
+        "positive_footprint_iou": 0.41342698630834224,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-05T18:00:00+05:30": {
+        "prediction_km2": 88.4115,
+        "reference_km2": 14.8977,
+        "intersection_km2": 14.4171,
+        "union_km2": 88.8921,
+        "reference_water_recovered": 0.9677399867093578,
+        "positive_footprint_iou": 0.16218651601210907,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-07T18:00:00+05:30": {
+        "prediction_km2": 88.8921,
+        "reference_km2": 23.2074,
+        "intersection_km2": 20.907899999999998,
+        "union_km2": 91.1916,
+        "reference_water_recovered": 0.9009152253160629,
+        "positive_footprint_iou": 0.2292744068532628,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-08T18:00:00+05:30": {
+        "prediction_km2": 91.1916,
+        "reference_km2": 4.5666,
+        "intersection_km2": 4.5423,
+        "union_km2": 91.21589999999999,
+        "reference_water_recovered": 0.9946787544343713,
+        "positive_footprint_iou": 0.04979723929709623,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-12T06:00:00+05:30": {
+        "prediction_km2": 91.21589999999999,
+        "reference_km2": 3.9186,
+        "intersection_km2": 3.87,
+        "union_km2": 91.2645,
+        "reference_water_recovered": 0.9875976113918236,
+        "positive_footprint_iou": 0.04240422069917657,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-13T10:00:00+05:30": {
+        "prediction_km2": 91.2645,
+        "reference_km2": 1.0269,
+        "intersection_km2": 0.9225,
+        "union_km2": 91.3689,
+        "reference_water_recovered": 0.8983347940403155,
+        "positive_footprint_iou": 0.010096433250263492,
+        "common_valid_km2": null,
+        "confusion": null
+      },
+      "2025-09-17T10:00:00+05:30": {
+        "prediction_km2": 91.3689,
+        "reference_km2": 2.9403,
+        "intersection_km2": 2.7171,
+        "union_km2": 91.5921,
+        "reference_water_recovered": 0.9240893786348332,
+        "positive_footprint_iou": 0.02966522221894683,
+        "common_valid_km2": null,
+        "confusion": null
+      }
+    },
+    "legacy_raster_extent": {
+      "unet_sar": {
+        "district_raster_extent_share": 0.5498813477238135,
+        "reference_water_inside_raster_extent_km2": 39.1212,
+        "comparable_observation_coverage": null
+      },
+      "prithvi_optical": {
+        "district_raster_extent_share": 0.5498813477238135,
+        "reference_water_inside_raster_extent_km2": 39.1212,
+        "comparable_observation_coverage": null
+      }
+    },
+    "exposure_people": {
+      "district_total": 1827553,
+      "nrsc_inundation": 3049,
+      "100": 16759,
+      "250": 54140,
+      "500": 114644,
+      "1000": 191484,
+      "unet_sar": 74765,
+      "prithvi_optical": 75090
+    },
+    "legacy_dashboard_baseline": [
+      {
+        "model": "unet_sar",
+        "area_km2": 151.4862,
+        "population": {
+          "dataset": "JRC GHS-POP R2023A, 2025 projection",
+          "source": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+          "cell_size_m": 100,
+          "people": 74951,
+          "screen_depth_m": 0.3,
+          "screened_people": 13241,
+          "screened_area_km2": 59.75,
+          "method": "Area-weighted residential exposure on the full model footprint using 10 m subcell sampling. The 0.30 m screen tests sensitivity to shallow modeled water."
+        }
+      },
+      {
+        "model": "prithvi_optical",
+        "area_km2": 135.4248,
+        "population": {
+          "dataset": "JRC GHS-POP R2023A, 2025 projection",
+          "source": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+          "cell_size_m": 100,
+          "people": 75129,
+          "screen_depth_m": 0.3,
+          "screened_people": 8046,
+          "screened_area_km2": 30.35,
+          "method": "Area-weighted residential exposure on the full model footprint using 10 m subcell sampling. The 0.30 m screen tests sensitivity to shallow modeled water."
+        }
+      }
+    ],
+    "depth_proxies": {
+      "unet_sar": {
+        "method": "FwDET-style local WSE by SciPy Euclidean distance transform",
+        "equation": "D(p)=max(0,WSE(p)-Z(p))",
+        "wse": "nearest dry pixel immediately outside predicted flood extent",
+        "source_mask": "outputs\\research\\punjab-v3\\GSP2025\\unet_sar_depth_input.tif",
+        "source_dem": "outputs\\research\\punjab-v3\\GSP2025\\dem_aligned.tif",
+        "district": null,
+        "source_boundary": null,
+        "dem_crs": "EPSG:32643",
+        "pixel_size_m": [
+          30.0,
+          30.0
+        ],
+        "validity_assumption": "Legacy zero treated as dry inside the source raster.",
+        "source_valid_mask": null,
+        "flooded_pixels": 166666,
+        "observed_dry_pixels": 1422814,
+        "negative_depth_pixels_clipped": 71292,
+        "zero_depth_pixels": 71499,
+        "shoreline_support_p95_m": 2850.0,
+        "shoreline_support_raster": "outputs\\research\\punjab-v3\\GSP2025\\unet_sar_depth_proxy_support_distance.tif",
+        "independently_validated": false,
+        "predicted_flood_area_km2": 149.9994,
+        "depth_m": {
+          "min": 0.0,
+          "mean": 0.455804705619812,
+          "median": 0.1142425537109375,
+          "max": 7.9418487548828125,
+          "p90": 1.3819351196289062,
+          "p95": 1.8454132080078125,
+          "p99": 3.196084499359131
+        },
+        "severity_bands_m": {
+          "low_m_lt_0_3": [
+            0.0,
+            0.3
+          ],
+          "moderate_m_0_3_to_1": [
+            0.3,
+            1.0
+          ],
+          "high_m_1_to_2": [
+            1.0,
+            2.0
+          ],
+          "critical_m_gt_2": [
+            2.0,
+            null
+          ]
+        },
+        "severity_pixel_counts": {
+          "low_m_lt_0_3": 99743,
+          "moderate_m_0_3_to_1": 39182,
+          "high_m_1_to_2": 20977,
+          "critical_m_gt_2": 6764
+        },
+        "depth_raster": "outputs\\research\\punjab-v3\\GSP2025\\unet_sar_depth_proxy.tif",
+        "severity_raster": "outputs\\research\\punjab-v3\\GSP2025\\unet_sar_depth_proxy_severity.tif"
+      },
+      "prithvi_optical": {
+        "method": "FwDET-style local WSE by SciPy Euclidean distance transform",
+        "equation": "D(p)=max(0,WSE(p)-Z(p))",
+        "wse": "nearest dry pixel immediately outside predicted flood extent",
+        "source_mask": "outputs\\research\\punjab-v3\\GSP2025\\prithvi_optical_depth_input.tif",
+        "source_dem": "outputs\\research\\punjab-v3\\GSP2025\\dem_aligned.tif",
+        "district": null,
+        "source_boundary": null,
+        "dem_crs": "EPSG:32643",
+        "pixel_size_m": [
+          30.0,
+          30.0
+        ],
+        "validity_assumption": "Legacy zero treated as dry inside the source raster.",
+        "source_valid_mask": null,
+        "flooded_pixels": 149221,
+        "observed_dry_pixels": 1440259,
+        "negative_depth_pixels_clipped": 80952,
+        "zero_depth_pixels": 80960,
+        "shoreline_support_p95_m": 750.0,
+        "shoreline_support_raster": "outputs\\research\\punjab-v3\\GSP2025\\prithvi_optical_depth_proxy_support_distance.tif",
+        "independently_validated": false,
+        "predicted_flood_area_km2": 134.2989,
+        "depth_m": {
+          "min": 0.0,
+          "mean": 0.22360269725322723,
+          "median": 0.0,
+          "max": 7.4276275634765625,
+          "p90": 0.6829833984375,
+          "p95": 1.079864501953125,
+          "p99": 2.5161681175231934
+        },
+        "severity_bands_m": {
+          "low_m_lt_0_3": [
+            0.0,
+            0.3
+          ],
+          "moderate_m_0_3_to_1": [
+            0.3,
+            1.0
+          ],
+          "high_m_1_to_2": [
+            1.0,
+            2.0
+          ],
+          "critical_m_gt_2": [
+            2.0,
+            null
+          ]
+        },
+        "severity_pixel_counts": {
+          "low_m_lt_0_3": 117385,
+          "moderate_m_0_3_to_1": 23289,
+          "high_m_1_to_2": 6084,
+          "critical_m_gt_2": 2463
+        },
+        "depth_raster": "outputs\\research\\punjab-v3\\GSP2025\\prithvi_optical_depth_proxy.tif",
+        "severity_raster": "outputs\\research\\punjab-v3\\GSP2025\\prithvi_optical_depth_proxy_severity.tif"
+      }
+    },
+    "temporal": {
+      "maximum_date": "2025-09-04T06:00:00+05:30",
+      "maximum_km2": 64.2537,
+      "cumulative_km2": 91.5921,
+      "repeated_km2": 45.6138,
+      "recession_km2": null
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "TN": 9882132,
+  "FP": 279901,
+  "FN": 338713,
+  "TP": 1148778,
+  "valid_pixels": 11649524,
+  "flood_iou": 0.6499848364143326,
+  "flood_f1": 0.7878676483195424,
+  "flood_precision": 0.8040840524708489,
+  "flood_recall": 0.7722924037859725,
+  "non_flood_iou": 0.9410885664694679,
+  "mean_iou": 0.7955367014419003,
+  "overall_accuracy": 0.946897916172369,
+  "specificity": 0.9724562004472924,
+  "model": "U-Net Sentinel-1 VV/VH",
+  "checkpoint": "outputs\\unet_logs\\best_model.pth",
+  "split": "data\\splits\\flood_test_data.csv",
+  "chips_evaluated": 90,
+  "evaluation": "Pixel-pooled confusion counts over valid label pixels; deterministic validation/test centre crop; no model updates.",
+  "confusion_matrix_rows_reference_columns_prediction": [
+    [
+      9882132,
+      279901
+    ],
+    [
+      338713,
+      1148778
+    ]
+  ]
+}

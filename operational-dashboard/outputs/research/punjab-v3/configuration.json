@@ -1,0 +1,25 @@
+{
+  "crs": "EPSG:32643",
+  "resolution_m": 30,
+  "lattice_origin_m": [
+    0,
+    0
+  ],
+  "analysis_date": "2025-09-04T06:00:00+05:30",
+  "model_support_distance_m": 90,
+  "proximity_m": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "reported_bulletin_date": "2025-09-19",
+  "depth_assumption": "legacy_zero_as_dry",
+  "datasets": {
+    "boundary": "data/dem/punjab_districts.geojson",
+    "dem": "data/dem/copernicus_glo30_utm44n_30m.tif",
+    "population": "data/population/ghsl_2025_punjab_100m.tif",
+    "nrsc": "data/nrsc",
+    "roads": "data/roads/punjab_osm_segments.json.gz"
+  }
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic demo road graph and flood-pruning result</title>
+  <desc id="desc">Schematic of an 8 by 8 grid with the seeded synthetic flood polygon, twelve pruned edges, one SAB and six clusters. Cluster 5 is the only saved route stop.</desc>
+  <rect width="980" height="640" fill="#f8fafc"/>
+  <text x="42" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Flood-aware dispatch — seeded demo network</text>
+  <text x="42" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Schematic only · synthetic 8×8 grid · not a geographic map or live flood product</text>
+  <rect x="112" y="112" width="500" height="440" rx="16" fill="#fff" stroke="#cbd5e1"/>
+  <g stroke="#cbd5e1" stroke-width="3" stroke-linecap="round">
+    <!-- horizontal grid edges -->
+    <path d="M160 160H560 M160 216H560 M160 272H560 M160 328H560 M160 384H560 M160 440H560 M160 496H560"/>
+    <!-- vertical grid edges -->
+    <path d="M160 160V496 M217 160V496 M274 160V496 M331 160V496 M388 160V496 M445 160V496 M502 160V496 M560 160V496"/>
+  </g>
+  <rect x="287" y="287" width="164" height="164" fill="#fb7185" fill-opacity=".19" stroke="#e11d48" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="369" y="307" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#9f1239">SYNTHETIC FLOOD MASK</text>
+  <g stroke="#dc2626" stroke-width="6" stroke-linecap="round">
+    <path d="M331 328H388 M331 328V384 M388 328H445 M388 328V384 M445 328V384 M331 384H388 M331 384V440 M388 384H445 M388 384V440 M445 384V440 M331 440H388 M388 440H445"/>
+  </g>
+  <g fill="#64748b" stroke="#fff" stroke-width="2">
+    <g><circle cx="160" cy="160" r="5"/><circle cx="217" cy="160" r="5"/><circle cx="274" cy="160" r="5"/><circle cx="331" cy="160" r="5"/><circle cx="388" cy="160" r="5"/><circle cx="445" cy="160" r="5"/><circle cx="502" cy="160" r="5"/><circle cx="560" cy="160" r="5"/></g>
+    <g><circle cx="160" cy="216" r="5"/><circle cx="217" cy="216" r="5"/><circle cx="274" cy="216" r="5"/><circle cx="331" cy="216" r="5"/><circle cx="388" cy="216" r="5"/><circle cx="445" cy="216" r="5"/><circle cx="502" cy="216" r="5"/><circle cx="560" cy="216" r="5"/></g>
+    <g><circle cx="160" cy="272" r="5"/><circle cx="217" cy="272" r="5"/><circle cx="274" cy="272" r="5"/><circle cx="331" cy="272" r="5"/><circle cx="388" cy="272" r="5"/><circle cx="445" cy="272" r="5"/><circle cx="502" cy="272" r="5"/><circle cx="560" cy="272" r="5"/></g>
+    <g><circle cx="160" cy="328" r="5"/><circle cx="217" cy="328" r="5"/><circle cx="274" cy="328" r="5"/><circle cx="331" cy="328" r="5"/><circle cx="388" cy="328" r="5"/><circle cx="445" cy="328" r="5"/><circle cx="502" cy="328" r="5"/><circle cx="560" cy="328" r="5"/></g>
+    <g><circle cx="160" cy="384" r="5"/><circle cx="217" cy="384" r="5"/><circle cx="274" cy="384" r="5"/><circle cx="331" cy="384" r="5"/><circle cx="388" cy="384" r="5"/><circle cx="445" cy="384" r="5"/><circle cx="502" cy="384" r="5"/><circle cx="560" cy="384" r="5"/></g>
+    <g><circle cx="160" cy="440" r="5"/><circle cx="217" cy="440" r="5"/><circle cx="274" cy="440" r="5"/><circle cx="331" cy="440" r="5"/><circle cx="388" cy="440" r="5"/><circle cx="445" cy="440" r="5"/><circle cx="502" cy="440" r="5"/><circle cx="560" cy="440" r="5"/></g>
+    <g><circle cx="160" cy="496" r="5"/><circle cx="217" cy="496" r="5"/><circle cx="274" cy="496" r="5"/><circle cx="331" cy="496" r="5"/><circle cx="388" cy="496" r="5"/><circle cx="445" cy="496" r="5"/><circle cx="502" cy="496" r="5"/><circle cx="560" cy="496" r="5"/></g>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <circle cx="160" cy="160" r="15" fill="#0f766e" stroke="#fff" stroke-width="3"/><text x="160" y="164" fill="#fff">S</text>
+    <circle cx="560" cy="272" r="13" fill="#f59e0b" stroke="#fff" stroke-width="3"/><text x="560" y="276" fill="#111827">1</text>
+    <circle cx="217" cy="328" r="13" fill="#f59e0b" stroke="#fff" stroke-width="3"/><text x="217" y="332" fill="#111827">2</text>
+    <circle cx="560" cy="160" r="13" fill="#94a3b8" stroke="#fff" stroke-width="3"/><text x="560" y="164" fill="#0f172a">3</text>
+    <circle cx="502" cy="272" r="13" fill="#f59e0b" stroke="#fff" stroke-width="3"/><text x="502" y="276" fill="#111827">4</text>
+    <circle cx="445" cy="440" r="15" fill="#16a34a" stroke="#fff" stroke-width="3"/><text x="445" y="444" fill="#fff">5</text>
+    <circle cx="217" cy="384" r="13" fill="#f59e0b" stroke="#fff" stroke-width="3"/><text x="217" y="388" fill="#111827">6</text>
+  </g>
+  <text x="160" y="526" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#0f766e">SAB</text>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#334155">
+    <text x="656" y="146" font-size="17" font-weight="700" fill="#0f172a">Persisted demo snapshot</text>
+    <circle cx="662" cy="183" r="6" fill="#cbd5e1"/><text x="680" y="188" font-size="14">Road network: 64 nodes / 112 edges</text>
+    <path d="M656 218h34" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/><text x="704" y="223" font-size="14">12 edges marked submerged / pruned</text>
+    <rect x="656" y="242" width="20" height="14" fill="#fb7185" fill-opacity=".25" stroke="#e11d48"/><text x="688" y="254" font-size="14">Synthetic flood polygon</text>
+    <circle cx="662" cy="283" r="9" fill="#0f766e"/><text x="680" y="288" font-size="14">SAB (seeded depot)</text>
+    <circle cx="662" cy="316" r="9" fill="#16a34a"/><text x="680" y="321" font-size="14">Cluster-5 — only saved route stop</text>
+    <circle cx="662" cy="349" r="9" fill="#f59e0b"/><text x="680" y="354" font-size="14">Four active clusters unassigned</text>
+    <circle cx="662" cy="382" r="9" fill="#94a3b8"/><text x="680" y="387" font-size="14">Cluster-3 — normal, not a candidate</text>
+    <rect x="650" y="430" width="275" height="82" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="668" y="457" font-size="14" font-weight="700" fill="#9a3412">Interpretation limit</text>
+    <text x="668" y="480" font-size="13">Coordinates and flood geometry are synthetic.</text>
+    <text x="668" y="499" font-size="13">Do not use as an operational map.</text>
+  </g>
+  <text x="42" y="603" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Source: local db.sqlite3 demo records · flood mask and network generated by seed_demo_district.py</text>
+</svg>

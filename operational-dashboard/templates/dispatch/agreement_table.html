@@ -1,0 +1,6 @@
+<div class="table-wrap"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Mapped km²</th><th scope="col">Shared km²</th><th scope="col">Reference precision</th><th scope="col">Reference flood recall</th><th scope="col">Spatial overlap (IoU)</th><th scope="col">F1 agreement</th></tr></thead>
+  <tbody>{% for row in rows %}<tr><th scope="row">{{ row.label }}</th><td>{{ row.mapped|floatformat:2 }}</td><td>{{ row.shared|floatformat:2 }}</td>
+    <td>{% if row.precision is not None %}{{ row.precision|floatformat:2 }}%{% else %}—{% endif %}</td><td>{% if row.recall is not None %}{{ row.recall|floatformat:2 }}%{% else %}—{% endif %}</td><td>{% if row.iou is not None %}{{ row.iou|floatformat:2 }}%{% else %}—{% endif %}</td><td>{% if row.f1 is not None %}{{ row.f1|floatformat:2 }}%{% else %}—{% endif %}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+

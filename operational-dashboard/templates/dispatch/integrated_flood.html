@@ -1,0 +1,44 @@
+<section class="kpis" aria-label="District overview">
+  <article><span>Reconstructed Flood Area</span><strong>{{ area|floatformat:1 }} <small>km²</small></strong></article>
+  <article><span>Estimated Population Exposure</span><strong>{{ exposure|floatformat:"0g" }}</strong><small>Inside or within 500 m</small></article>
+  <article><span>Official affected population</span><strong>{{ official.people|floatformat:"0g"|default:"Unavailable" }}</strong></article>
+  <article><span>Operational relief zones</span><strong>{{ zones|length }}</strong></article>
+  <article><span>Potentially isolated relief zones</span><strong>{{ isolated }}</strong></article>
+</section>
+<div class="workspace">
+  <section class="panel map-panel">
+    <div class="panel-title"><h2>Flood situation map</h2></div>
+    <div id="map" class="map" data-source="{% url 'integrated-map' district.pk %}" data-version="{{ assessment_version }}" aria-label="Interactive flood and relief map"></div>
+    <p class="map-status" role="status">Loading the assessment map…</p>
+    <div class="legend" aria-label="Map legend">
+      <span><i class="flood-swatch"></i>Inundation</span><span><i class="critical-swatch"></i>Critical</span>
+      <span><i class="high-swatch"></i>High</span><span><i class="moderate-swatch"></i>Moderate</span>
+      <span><i class="low-swatch"></i>Low</span><span><i class="disrupted-swatch"></i>Potential disruption</span>
+    </div>
+    <details class="map-notes"><summary>How to read the map</summary><p>Population colors show estimated residents assigned to each relief zone within 500 m. Areas without mapped inundation may be unobserved.</p><div id="severity-legend" class="legend"></div></details>
+  </section>
+  <aside class="panel zones">
+    <div class="panel-title"><h2>Priority relief zones</h2></div>
+    <div class="zone-controls">
+      <label>Search zones <input id="zone-search" type="search" placeholder="e.g. 15"></label>
+      <label>Priority <select id="zone-priority"><option value="">All priorities</option><option value="critical">Critical</option><option value="high">High</option><option value="moderate">Moderate</option><option value="low">Low</option></select></label>
+    </div>
+    <p id="zone-count" class="muted" aria-live="polite"></p>
+    <div id="zone-list">
+      {% for zone in zones %}
+        <article class="zone" data-zone="relief zone {{ zone.id }}" data-priority="{{ zone.severity.priority }}"{% if forloop.counter > 4 %} hidden{% endif %}>
+          <div class="zone-title"><h3>Relief zone {{ zone.id }}</h3><span class="priority {{ zone.severity.priority }}">{{ zone.severity.priority|capfirst }}</span></div>
+          <dl class="zone-stats">
+            <div><dt>Exposure within 500 m</dt><dd>{{ zone.residents|floatformat:"0g"|default:"Unknown" }}</dd></div>
+            <div><dt>Flooded area</dt><dd>{{ zone.area_km2|floatformat:2 }} km²</dd></div>
+            <div><dt>Estimated 95th percentile depth</dt><dd>{% if zone.p95_depth_m is not None %}{{ zone.p95_depth_m|floatformat:2 }} m{% else %}Unknown{% endif %}</dd></div>
+            <div><dt>Road accessibility</dt><dd>{{ zone.access_label }}</dd></div>
+          </dl>
+          <a class="text-link" href="{% url 'route-optimization' %}?district={{ district.pk }}&amp;zone={{ zone.id }}">View route</a>
+        </article>
+      {% empty %}<p>No relief zones are available for this assessment.</p>{% endfor %}
+    </div>
+    {% if zones|length > 4 %}<button class="secondary" id="show-zones" type="button" aria-controls="zone-list">View all zones</button>{% endif %}
+  </aside>
+</div>
+

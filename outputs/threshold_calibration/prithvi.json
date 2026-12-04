@@ -1,0 +1,42 @@
+{
+  "model": "prithvi",
+  "checkpoint": "outputs\\prithvi_logs\\best_model.pth",
+  "crop_px": 224,
+  "validation_chips": 89,
+  "test_chips": 90,
+  "baseline_threshold": 0.5,
+  "selected_threshold": 0.65,
+  "validation_baseline_iou": 0.731966001007674,
+  "validation_selected_iou": 0.740555028915461,
+  "test_baseline": {
+    "TN": 3390735,
+    "FP": 98671,
+    "FN": 57076,
+    "TP": 480400,
+    "valid_pixels": 4026882,
+    "flood_iou": 0.7551713676241497,
+    "flood_f1": 0.8605101263090581,
+    "flood_precision": 0.8296046598776315,
+    "flood_recall": 0.8938073513980159,
+    "non_flood_iou": 0.9560840855811478,
+    "mean_iou": 0.8556277266026487,
+    "overall_accuracy": 0.9613231775850397,
+    "specificity": 0.9717226943496974
+  },
+  "test_selected": {
+    "TN": 3424687,
+    "FP": 64719,
+    "FN": 75896,
+    "TP": 461580,
+    "valid_pixels": 4026882,
+    "flood_iou": 0.7664959024900572,
+    "flood_f1": 0.8678150924772626,
+    "flood_precision": 0.8770299772562745,
+    "flood_recall": 0.8587918344260953,
+    "non_flood_iou": 0.9605601432922092,
+    "mean_iou": 0.8635280228911332,
+    "overall_accuracy": 0.9650809236525928,
+    "specificity": 0.9814527171673345
+  },
+  "checkpoint_sha256": "1679d8a8f1c188f6eae1bb37aa64347d6706a0481a3b0e76ffeecd44458cabe6"
+}
