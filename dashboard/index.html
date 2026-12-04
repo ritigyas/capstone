@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Precision Relief</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">FR</span>
+        <div>
+          <p>Precision Relief</p>
+          <span>AI-driven Command Intelligence for Optimised Post-Flood Recovery</span>
+        </div>
+      </div>
+      <span class="status"><i></i> Pipeline assets available</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Post-Flood detection and recovery</h1>
+          <p class="subtitle">Explore saved Sentinel-1 flood detection results, predicted masks, and flood clusters for Amritsar and Gurdaspur.</p>
+        </div>
+
+      </section>
+
+      <section class="controls" aria-label="Analysis controls">
+        <label>
+          <span>District and satellite scene</span>
+          <select id="sceneSelect" >
+            <option value="gurdaspur">Gurdaspur — 2025 flood Sentinel-1</option>
+            <option value="amritsar">Amritsar — 2025 flood Sentinel-1</option>
+          </select>
+        </label>
+        <button id="runButton" type="button">View flood analysis</button>
+      </section>
+
+      <section class="scene-meta" aria-live="polite">
+        <div><span>District</span><strong id="district">Gurdaspur</strong></div>
+        <div><span>Sensor</span><strong>Sentinel-1 SAR</strong></div>
+        <div><span>Input type</span><strong>Earth Engine export</strong></div>
+        <div><span>Results</span><strong id="stage">Ready to view</strong></div>
+      </section>
+
+      <section class="process-strip" aria-label="Pipeline explanation">
+        <div><b>01</b><span><strong>Ingest</strong> Sentinel-1 SAR scene from the selected district.</span></div>
+        <div><b>02</b><span><strong>Detect</strong> Generate an inferred water-activation layer and binary flood mask.</span></div>
+        <div><b>03</b><span><strong>Cluster</strong> Group connected flooded pixels into operational flood clusters.</span></div>
+        <div><b>04</b><span><strong>Prioritise</strong> Add population, terrain and depth for full priority scoring.</span></div>
+      </section>
+
+      <section id="workspace" class="workspace hidden" aria-live="polite">
+        <div class="objective-head">
+          <div>
+            <!-- <p class="eyebrow">OBJECTIVE 1</p> -->
+            <h2>Satellite image ingestion</h2>
+          </div>
+          <span class="tag">Input loaded</span>
+        </div>
+        <div class="image-grid">
+          <article class="panel input-panel">
+            <div class="panel-header"><span>Input satellite scene</span><small>Sentinel-1 SAR</small></div>
+            <img id="inputImage" alt="Selected Sentinel-1 satellite scene" />
+          </article>
+          <article class="panel diagnostic-panel">
+            <div class="panel-header"><span>Model diagnostic output</span><small>Generated inference panel</small></div>
+            <img id="diagnosticImage" alt="Generated model diagnostic visualisation" />
+          </article>
+        </div>
+
+        <div class="objective-head objective-two">
+          <div>
+            <h2>Predicted flood mask</h2>
+          </div>
+          <span class="tag tag-cyan">Saved prediction</span>
+        </div>
+        <div class="result-grid">
+          <article class="panel mask-panel">
+            <div class="panel-header"><span>Predicted flood mask</span><small>Binary raster export</small></div>
+            <img id="maskImage" alt="Predicted flood mask for the selected district" />
+          </article>
+          <article class="priority-card">
+            <h3>Flood extent detected</h3>
+            <p>The model output has been converted to a binary flood mask. White pixels denote detected water/flood extent; dark pixels denote non-flooded background.</p>
+            <div class="check-list">
+              <span>✓ Flood mask available</span>
+              <span>✓ Connected components extracted</span>
+            </div>
+          </article>
+        </div>
+        <div class="cluster-section">
+          <div class="objective-head">
+            <div>
+              <!-- <p class="eyebrow">CLUSTER EXTRACTION OUTPUT</p> -->
+              <h2>Detected flood clusters</h2>
+              <p class="section-help">Each coloured region is a connected flood component identified from the predicted mask. Very small noise components are excluded from the operational-cluster count.</p>
+            </div>
+            <span id="clusterTag" class="tag tag-cyan">0 operational clusters</span>
+          </div>
+          <div class="cluster-grid">
+            <article class="panel cluster-panel">
+              <div class="panel-header"><span>Connected-component map</span><small>Top eight clusters labelled</small></div>
+              <img id="clusterImage" alt="Detected connected flood clusters" />
+            </article>
+            <article class="cluster-summary">
+              <div class="stats-row">
+                <div><span>Flood pixels</span><strong id="floodPixels">—</strong></div>
+                <div><span>Raw components</span><strong id="rawComponents">—</strong></div>
+                <div><span>Operational clusters</span><strong id="operationalClusters">—</strong></div>
+              </div>
+              <h3>Largest detected clusters</h3>
+              <div id="clusterList" class="cluster-list"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

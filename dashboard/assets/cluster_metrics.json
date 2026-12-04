@@ -1,0 +1,80 @@
+{
+  "gurdaspur": {
+    "detected_components": 153,
+    "operational_clusters": 17,
+    "flood_pixels": 52677,
+    "top_clusters": [
+      {
+        "id": "C-1",
+        "pixels": 45820
+      },
+      {
+        "id": "C-2",
+        "pixels": 2222
+      },
+      {
+        "id": "C-3",
+        "pixels": 1735
+      },
+      {
+        "id": "C-4",
+        "pixels": 597
+      },
+      {
+        "id": "C-5",
+        "pixels": 505
+      },
+      {
+        "id": "C-6",
+        "pixels": 379
+      },
+      {
+        "id": "C-7",
+        "pixels": 117
+      },
+      {
+        "id": "C-8",
+        "pixels": 112
+      }
+    ]
+  },
+  "amritsar": {
+    "detected_components": 195,
+    "operational_clusters": 12,
+    "flood_pixels": 54512,
+    "top_clusters": [
+      {
+        "id": "C-1",
+        "pixels": 52374
+      },
+      {
+        "id": "C-2",
+        "pixels": 878
+      },
+      {
+        "id": "C-3",
+        "pixels": 109
+      },
+      {
+        "id": "C-4",
+        "pixels": 107
+      },
+      {
+        "id": "C-5",
+        "pixels": 95
+      },
+      {
+        "id": "C-6",
+        "pixels": 78
+      },
+      {
+        "id": "C-7",
+        "pixels": 70
+      },
+      {
+        "id": "C-8",
+        "pixels": 56
+      }
+    ]
+  }
+}

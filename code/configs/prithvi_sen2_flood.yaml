@@ -1,0 +1,95 @@
+
+experiment:
+  name: "prithvi_sen2_flood"
+  output_dir: "outputs/prithvi_logs"
+  seed: 42
+  device: "mps"           
+  num_workers: 4
+  log_interval: 10         
+
+model:
+  type: "prithvi"
+  backbone:
+    repo_id: "ibm-nasa-geospatial/Prithvi-EO-1.0-100M"
+    checkpoint: "Prithvi_100M.pt"
+    config: "Prithvi_100M_config.yaml"
+    # Prithvi ViT-MAE hyperparams 
+    img_size: 224
+    num_frames: 1           
+    patch_size: 16
+    in_channels: 6          
+    embed_dim: 768
+    depth: 12
+    num_heads: 12
+    mlp_ratio: 4.0
+    norm_pix_loss: false
+    freeze_backbone: false   
+  head:
+    type: "upernet"        
+    in_channels: [768, 768, 768, 768]
+    channels: 256
+    num_classes: 2          
+    dropout_ratio: 0.1
+    ignore_index: -1        
+
+
+normalization:
+  mean: [0.033349706741586264, 0.05701185520536176, 0.05889748132001316,
+         0.2323245113436119, 0.1972854853760658, 0.11944914225556814]
+  std:  [0.02269135161972544, 0.026807560223070237, 0.04004109385203189,
+         0.07830764398974254, 0.08828874286479151, 0.07224640919518498]
+
+
+dataset:
+  root: ""
+  train_split: "data/splits/flood_train_data.csv"
+  val_split:   "data/splits/flood_valid_data.csv"
+  test_split:  "data/splits/flood_test_data.csv"
+  sen2_dir:    "data/sen2"
+  label_dir:   "data/labels"
+  sen2_bands:  [1, 2, 3, 8, 10, 11]
+  img_size:    512
+
+
+augmentation:
+  train:
+    random_flip_h:  0.5
+    random_flip_v:  0.5
+    random_rotate:  true     
+    random_crop:    224      
+    color_jitter:   false    
+  val:
+    center_crop:    224
+
+
+training:
+  epochs: 100
+  batch_size: 8
+  accumulate_grad_steps: 4   
+  optimizer:
+    type: "adamw"
+    lr: 6.0e-5
+    weight_decay: 0.05
+    betas: [0.9, 0.999]
+  scheduler:
+    type: "cosine"
+    warmup_epochs: 5
+    min_lr: 1.0e-6
+  loss:
+    type: "cross_entropy"
+    class_weights: [0.3, 0.7]  
+    ignore_index: -1
+  early_stopping:
+    patience: 15
+    monitor: "val_mIoU"
+    mode: "max"
+  save_best: true
+  save_last: true
+
+# -----------------------------------------------
+# Evaluation
+
+evaluation:
+  metrics: ["mIoU", "mAcc", "F1", "precision", "recall"]
+  threshold: 0.5
+  eval_every_n_epochs: 5
